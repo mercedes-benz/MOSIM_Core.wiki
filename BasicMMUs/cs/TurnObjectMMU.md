@@ -3,7 +3,7 @@
 ## Scope
 The TurnObjectMMU is an advanced MMU focusing on modeling turning motions of objects.
 
-![image](uploads/e97743de8d65c206da67d36c048cd38f/image.png)
+![image](https://github.com/Daimler/MOSIM_Core/wiki/BasicMMUs/cs/CSMMUImages/TurnObjectMMU.png)
 
 ## Overall Data
 
