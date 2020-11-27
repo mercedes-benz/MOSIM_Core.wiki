@@ -3,7 +3,7 @@
 ## Scope
 The Idle MMU provides a looping idle animation based on motion capture data.
 
-![image](uploads/55058afb01fe9839ba56e30b9105da19/image.png)
+![image](https://github.com/Daimler/MOSIM_Core/wiki/BasicMMUs/cs/CSMMUImages/Idle.png)
 
 
 ## Overall Data
