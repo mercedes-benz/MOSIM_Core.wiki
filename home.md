@@ -8,6 +8,7 @@ This Page provides an overview of the available documentation of the MOSIM/MMI f
 - [Setup Guide](https://github.com/Daimler/MOSIM_Core/wiki/MMI-Framework-Setup-Guide)
 
 ## Language Support
+To date, the MMI framework supports different programming languages out of the box.
 
 ### CSharp
 - [CSharp Overview](https://github.com/Daimler/MOSIM_Core/wiki/CSharp)
@@ -35,6 +36,9 @@ It is planned to release a working Java version in q1-2021.
 
 
 ## Constraints
+The constraints are an important concept of the MMI framework and required to restrict and define a desired behavior and motion.
+Hereinafter, links to the documentation of the available constraints are provided.
+
 - [MTranslationConstraintType](https://github.com/Daimler/MOSIM_Core/wiki/01-MTranslationConstraintType)
 - [MInterval](https://github.com/Daimler/MOSIM_Core/wiki/02-MInterval)
 - [MInterval3](https://github.com/Daimler/MOSIM_Core/wiki/03-MInterval3)
@@ -49,10 +53,13 @@ It is planned to release a working Java version in q1-2021.
 - [MPostureConstraint](https://github.com/Daimler/MOSIM_Core/wiki/12-MPostureConstraint)
 
 # Launcher
+The Launcher represents the entry point of the framework and starts all required components.
+
 - [Overview](https://github.com/Daimler/MOSIM_Core/wiki/Launcher)
 
 
 # CoSimulation
+The so-called co-simulation is the component responsible for orchestrating multiple MMUs and handling respective instructions such as "pick-up object x" or "walk to".
 
 - [Overview](https://github.com/Daimler/MOSIM_Core/wiki/CoSimulation)
 
