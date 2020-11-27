@@ -4,7 +4,7 @@
 The MoveFingersMMU is a basic MMU that allows the manipulation of finger joints.
 In particular, the MMU allows to blend between different hand postures specified using MPostureConstraints.
 
-![image](uploads/f871729cdf42d5315c3ac66c678d2228/image.png)
+![image](https://github.com/Daimler/MOSIM_Core/wiki/BasicMMUs/cs/CSMMUImages/MoveFingersMMU.png)
 
 ## Overall Data
 
