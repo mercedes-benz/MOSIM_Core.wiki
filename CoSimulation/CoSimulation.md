@@ -45,7 +45,7 @@ The actual workflow is strongly based on the hiearchical execution. However, add
 
 ### Transition modeling
 
-MMUs are responsible.
+For modeling the transition between consecutive motions, the actual MMUs are responsible.
 
 ![image](https://github.com/Daimler/MOSIM_Core/wiki/CoSimulation/Images/3.png)
 
