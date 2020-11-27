@@ -7,6 +7,8 @@ This Page provides an overview of the available documentation of the MOSIM/MMI f
 # Framework
 - [Setup Guide](https://github.com/Daimler/MOSIM_Core/wiki/MMI-Framework-Setup-Guide)
 
+![concept](https://mosim.eu/____impro/1/onewebmedia/Artchitecture.png?etag=W%2F%2217ea6-5d566ea0%22&sourceContentType=image%2Fpng&ignoreAspectRatio&resize=845%2B366&extract=20%2B22%2B801%2B334)
+
 ## Language Support
 To date, the MMI framework supports different programming languages out of the box.
 
