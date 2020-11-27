@@ -7,15 +7,30 @@ This Page provides an overview of the available documentation of the MOSIM/MMI f
 # Framework
 - [Setup Guide](https://github.com/Daimler/MOSIM_Core/wiki/MMI-Framework-Setup-Guide)
 
+## Language Support
 
-# CSharp
+### CSharp
 - [CSharp Overview](https://github.com/Daimler/MOSIM_Core/wiki/CSharp)
 
 - [MMU Development Guide C#](https://github.com/Daimler/MOSIM_Core/wiki/CSMMUs)
 
 
-# Python
+
+### Python
 - [Python Overview](https://github.com/Daimler/MOSIM_Core/wiki/Python)
+
+### C++
+
+Although the basic C++ projects are provided within the repository, a completely running C++ environment is currently not provided. 
+It is planned to release a working C++ version in 12-2020.
+
+
+### Java
+
+Although the basic Java projects are provided within the repository, a completely running Java environment is currently not provided. 
+It is planned to release a working Java version in q1-2021.
+
+
 
 
 
@@ -43,6 +58,8 @@ This Page provides an overview of the available documentation of the MOSIM/MMI f
 
 
 # Basic MMUs
+The MOSIM Core repository comprises a multitude of so-called basic MMUs that model humanoid motions.
+In the following an overview of the MMUs and the corresponding documentation is provided:
 
 - [CarryMMU](https://github.com/Daimler/MOSIM_Core/wiki/CarryMMU)
 - [DefaultMMU](https://github.com/Daimler/MOSIM_Core/wiki/DefaultMMU)
