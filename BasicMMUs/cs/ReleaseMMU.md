@@ -3,7 +3,7 @@
 ## Scope
 The ReleaseMMU is a basic MMU that models the transfer from a specific posture (e.g. after reaching) to the underlying neutral posture (idle).
 
-![image](uploads/20cd2bc179710ee5f1b9af210c8cb221/image.png)
+![image](https://github.com/Daimler/MOSIM_Core/wiki/BasicMMUs/cs/CSMMUImages/ReleaseMMU.png)
 
 ## Overall Data
 

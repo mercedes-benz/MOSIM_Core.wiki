@@ -4,7 +4,7 @@
 The MoveMMU is a basic MMU that allows to move objects from one location to further ones.
 The MMU allows to define single points as target locations, as well as trajectories.
 
-![image](uploads/e49a3e7256b8683e274af3a9855d8ee5/image.png)
+![image](https://github.com/Daimler/MOSIM_Core/wiki/BasicMMUs/cs/CSMMUImages/MoveMMU.png)
 
 ## Overall Data
 

@@ -1,8 +1,11 @@
 This Page provides an overview of the available documentation of the MOSIM/MMI framework.
 
+![mosim](https://mosim.eu/____impro/1/onewebmedia/MOSIM%20Logo%20white%20background%20150.png?etag=%221b8a-5c57fd19%22&sourceContentType=image%2Fpng&ignoreAspectRatio&resize=150%2B84&extract=0%2B7%2B149%2B59)
+
+
 
 # Framework
-[Setup Guide](https://github.com/Daimler/MOSIM_Core/wiki/MMI-Framework-Setup-Guide)
+- [Setup Guide](https://github.com/Daimler/MOSIM_Core/wiki/MMI-Framework-Setup-Guide)
 
 
 # CSharp
@@ -12,7 +15,7 @@ This Page provides an overview of the available documentation of the MOSIM/MMI f
 
 
 # Python
-[Python Overview](https://github.com/Daimler/MOSIM_Core/wiki/Python)
+- [Python Overview](https://github.com/Daimler/MOSIM_Core/wiki/Python)
 
 
 
@@ -31,12 +34,12 @@ This Page provides an overview of the available documentation of the MOSIM/MMI f
 - [MPostureConstraint](https://github.com/Daimler/MOSIM_Core/wiki/12-MPostureConstraint)
 
 # Launcher
-[Overview](https://github.com/Daimler/MOSIM_Core/wiki/Launcher)
+- [Overview](https://github.com/Daimler/MOSIM_Core/wiki/Launcher)
 
 
 # CoSimulation
 
-[Overview](https://github.com/Daimler/MOSIM_Core/wiki/CoSimulation)
+- [Overview](https://github.com/Daimler/MOSIM_Core/wiki/CoSimulation)
 
 
 # Basic MMUs

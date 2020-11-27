@@ -3,7 +3,7 @@
 ## Scope
 The ReachMMU is a basic MMU that allows to model reach motions moving the hand from the starting location to a specific target location. The MMU is capable of coordinating the left and right hand independently at the same time.
 
-![image](uploads/2e6ac32713033911b6b2e7c5fd7227be/image.png)
+![image](https://github.com/Daimler/MOSIM_Core/wiki/BasicMMUs/cs/CSMMUImages/ReachMMU.png)
 
 ## Overall Data
 
