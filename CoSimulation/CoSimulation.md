@@ -17,7 +17,7 @@ Also see publications:
 The co-simulation is reponsible for executing and merging arbitrary MMUs without posessing semantic knowledge of the motions. 
 Based on a set of input instructions closely related to BML, the co-simulation executes the respective MMUs and provides an amalgamated result. In particular, for each frame the result is provided as MSimulationResult which comprises a merged posture, possible scene manipulations, constraints and events.
 
-![image](uploads/bcd34f737b19783c168accc6e3094314/image.png)
+![image](https://github.com/Daimler/MOSIM_Core/wiki/CoSimulation/Images/1.png)
 
 
 ### Generalization, Specialization scheme
@@ -29,7 +29,7 @@ As illustrated in the figure below, the MMUs are hiearchically stacked.
 Motions which affect the full Body (e.g. idle motions, Walking) have a low priority.
 Other motions with rather affect local Body parts (e.g. grasping, head movement) possess a higher priority.  
 
-![image](uploads/011aea61f53b68eaed4a61dacbda4eb7/image.png)
+![image](https://github.com/Daimler/MOSIM_Core/wiki/CoSimulation/Images/2.png)
 
 Within the utilized hierachy, MMUs with higher priority can access the results of the previous MMUs.
 Moreover, the results can be manipulated or entirely overwritten. If the hierachical execution is strictly applied, the outcome of the last MMU describes the full motion. For instance, if a walking motion is executed in conjunction with a reaching motion, the walk MMU possesses a lower priority than the reach MMU.
@@ -47,11 +47,11 @@ The actual workflow is strongly based on the hiearchical execution. However, add
 
 MMUs are responsible.
 
-![transitionModeling1](uploads/e551118bf8203153246b1ff2a477f410/transitionModeling1.png)
+![image](https://github.com/Daimler/MOSIM_Core/wiki/CoSimulation/Images/3.png)
 
 
 
-![image](uploads/11861f6d4607aaedf648344459a79fd2/image.png)
+![image](https://github.com/Daimler/MOSIM_Core/wiki/CoSimulation/Images/4.png)
 
 ## Utilization and principles
 
@@ -252,7 +252,7 @@ If using the explicit interface of the MMICoSimulator, the class provides a dedi
 
 
 ```cs
-        public void SetPriority(Dictionary<string, float> priorities)
+public void SetPriority(Dictionary<string, float> priorities)
 ```
 Using this function, for each MMU to be considered a key-value pair consisting of the motiontype and the priority must be specified. The higher the priority value, the higher the priority, the later the MMU is executed for each frame.
 
