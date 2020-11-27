@@ -1,6 +1,7 @@
 # Setup Guide
 
-To setup the MMI framework, first download the zip archive comprising the full environment (usually realized after the end of each sprint). The file is commonly named environment(sprint_version).zip.
+To setup the MMI framework, first download the zip archive comprising the full environment (usually realized after the end of each sprint). 
+The file is commonly named environment(sprint_version|month of release).zip.
 
 
 
@@ -28,7 +29,7 @@ After starting the launcher it should look like illustrated in the following:
 
 # Using the framework in Unity
 The MMI framework allows by default to use the framework with Unity as target engine.
-For this purpose the so-called MMIUnityIntegration package is provided.
+For this purpose, the so-called MMIUnityIntegration package is provided.
 The package contains an example scene (see image below) as well as all required scripts to access the MMI framework.
 
 
@@ -44,7 +45,7 @@ It is therefore recommended to use the respective Unity version or a newer one.
 However, for the target engine also newer versions (e.g. Unity 2019) should be compatible.
 The workflow for integrating the UnityPackage is as follows: First, please create a new/empty Unity project. 
 Next import the unity package using the Assets/Import Package tab (see image).
-In particular after importing, the required scripts are within the Assets/MMI folder.
+In particular, after importing, the required scripts are within the Assets/MMI folder.
 
 ![image](https://github.com/Daimler/MOSIM_Core/wiki/Launcher/SetupGuideImages/5.png)
 
@@ -103,4 +104,4 @@ After having described the two main script Simulation Controller and UnitySceneA
 The utilized avatar is based on the tpose prefab contained in the MMI folder. This is a simple fbx model of a digital human. Using the Unity rigging capabilities, the fbx is set up as humanoid Mecanim rig. For setting up the MMIAvatar the root transform and the root bone need to be set up (already provided and done in the example project). It is noteworthy, that inside the MMIAvatar script a bone/joint mapping is manually specified. In case of changing the utilized avatar, this must be adjusted. The Avatar GameObject also contains a further script, the so-called Avatar Behavior. This script is responsible for specifying the instruction sent to the co-simulation. This script is also responsible for visualizing the buttons on the GUI.
 
 ### Avatar configuration
-For properly setting up the retargeting of an avatar, by default the avatar.mos file is provided in the Assets/Configurations folder. This file describes the avatar in t-possture and is required for proper retargeting. The file is tailored to the default avatar that is shipped along with the framework. If you plan to use a custom avatar, it is required to adapt the configuration file to the new one.
+For properly setting up the retargeting of an avatar, by default the avatar.mos file is provided in the Assets/Configurations folder. This file describes the avatar in t-posture and is required for proper retargeting. The file is tailored to the default avatar that is shipped along with the framework. If you plan to use a custom avatar, it is required to adapt the configuration file to the new one.
