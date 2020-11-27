@@ -14,7 +14,7 @@ Also see publications:
 
 ### Responsibilities
 
-The co-simulation is reponsible for executing and merging arbitrary MMUs without posessing semantic knowledge of the motions. 
+The co-simulation is responsible for executing and merging arbitrary MMUs without possessing semantic knowledge of the motions. 
 Based on a set of input instructions closely related to BML, the co-simulation executes the respective MMUs and provides an amalgamated result. In particular, for each frame the result is provided as MSimulationResult which comprises a merged posture, possible scene manipulations, constraints and events.
 
 ![image](https://github.com/Daimler/MOSIM_Core/wiki/CoSimulation/Images/1.png)
@@ -22,24 +22,24 @@ Based on a set of input instructions closely related to BML, the co-simulation e
 
 ### Generalization, Specialization scheme
 
-In order to simplify the orchestration of multiple MMUs and allow the systematic execution, the MMUs must be accessed and managed in a structured way. In this context, one underlying core principle of the co-simulation is the hiearchical organization of different MMUs.
+In order to simplify the orchestration of multiple MMUs and allow the systematic execution, the MMUs must be accessed and managed in a structured way. In this context, one underlying core principle of the co-simulation is the hierarchical  organization of different MMUs.
 
 For the co-simulation the so-called generalization-specialization scheme introduced by Kallmann et al. is employed.
-As illustrated in the figure below, the MMUs are hiearchically stacked. 
+As illustrated in the figure below, the MMUs are hierarchically stacked. 
 Motions which affect the full Body (e.g. idle motions, Walking) have a low priority.
 Other motions with rather affect local Body parts (e.g. grasping, head movement) possess a higher priority.  
 
 ![image](https://github.com/Daimler/MOSIM_Core/wiki/CoSimulation/Images/2.png)
 
-Within the utilized hierachy, MMUs with higher priority can access the results of the previous MMUs.
-Moreover, the results can be manipulated or entirely overwritten. If the hierachical execution is strictly applied, the outcome of the last MMU describes the full motion. For instance, if a walking motion is executed in conjunction with a reaching motion, the walk MMU possesses a lower priority than the reach MMU.
+Within the utilized hierarchy, MMUs with higher priority can access the results of the previous MMUs.
+Moreover, the results can be manipulated or entirely overwritten. If the hierarchical execution is strictly applied, the outcome of the last MMU describes the full motion. For instance, if a walking motion is executed in conjunction with a reaching motion, the walk MMU possesses a lower priority than the reach MMU.
 Both are executed in parallel, whereas the reach motion obtains the computed posture of the walk for each frame.
 The reach motion consecutively, overwrites the body parts which are actively involved in the reaching process.
 As outcome, the manipulated posture is provided as result.
 
 ### Workflow
 
-The actual workflow is strongly based on the hiearchical execution. However, additional steps are included.
+The actual workflow is strongly based on the hierarchical execution. However, additional steps are included.
 
 
 
@@ -60,7 +60,7 @@ Start and end-conditions, as well as the provided events and actions are importa
 
 #### Instruction assignment
 
-The simplest way of adding an instruction which should be executed by the co-simulation is to solely add a single instruction, defined using the MInstruction format. Once the instruction is specified, it can be added using the AssignInstruction method of the co-simulator. Please note, that the instruction assignment only takes place in the do-step routine. Although the AssignInstruction method of the co-simulation is executed, the respective MMU will be executed in the do-step. This is done in order to preserve the hierachy for execution and to establish a coordinated way of executing the instructions.
+The simplest way of adding an instruction which should be executed by the co-simulation is to solely add a single instruction, defined using the MInstruction format. Once the instruction is specified, it can be added using the AssignInstruction method of the co-simulator. Please note, that the instruction assignment only takes place in the do-step routine. Although the AssignInstruction method of the co-simulation is executed, the respective MMU will be executed in the do-step. This is done in order to preserve the hierarchy for execution and to establish a coordinated way of executing the instructions.
 
 ```cs
 
@@ -132,7 +132,7 @@ coSimulator.AssignInstruction(instruction2, ...);
 ```
 
 In the following the gantt chart of the instruction execution is visualized.
-The co-simulation instantly starts the instruction1. For each frame, the start-condition of instruction2 is verified. The start-condition is true if the instruction1 has raised the mmiConstants.MSimulationEvent_End. Therwith, after instruction1 has raised this event, the validated expression gets true. As a consequence, the co-simulation starts instruction2.
+The co-simulation instantly starts the instruction1. For each frame, the start-condition of instruction2 is verified. The start-condition is true if the instruction1 has raised the mmiConstants.MSimulationEvent_End. Therewith, after instruction1 has raised this event, the validated expression gets true. As a consequence, the co-simulation starts instruction2.
 
 ```mermaid
 gantt
@@ -166,7 +166,7 @@ MInstruction instruction2 = new MInstruction("id2","grasp"...)
 coSimulator.AssignInstruction(instruction1, ...);
 coSimulator.AssignInstruction(instruction2, ...);
 ```
-In the illustrated scenario, instruction1 and instruction2 will be started simultanously. Once instruction1 is finished and raises the mmiConstants.MSimulationEvent_End, the co-simulation automatically finishes the second instruction as well.
+In the illustrated scenario, instruction1 and instruction2 will be started simultaneously. Once instruction1 is finished and raises the mmiConstants.MSimulationEvent_End, the co-simulation automatically finishes the second instruction as well.
 
 
 
@@ -185,7 +185,7 @@ gantt
 #### General condition syntax
 
 The start and end-conditions are generally represented as strings similar to BML.
-A condition is represented by a reference to an id (MSimulationEvent ID), as well as an event_type. The event_type can be either one of the defined evnts in mmiConstants, or a custom event.
+A condition is represented by a reference to an id (MSimulationEvent ID), as well as an event_type. The event_type can be either one of the defined events in mmiConstants, or a custom event.
 
 The individual conditions can be furthermore extended to logical expressions as illustrated below.
 
@@ -201,8 +201,8 @@ condition = instruction1.ID:mmiConstants.MSimulationEvent_End && instruction2.ID
 ```
 #### Actions
 
-In certain cases it is not known in before how the specific sequence of instructions should look like.
-Therwith, certain instructions must be terminated during runtime, whereas the knowledge is only available at the time when a new instruction is added. For this purpose the so-called actions are utilized. The actions describe a defined set of operations the co-simulation can perform to other instructions if the events are provided.
+In certain cases, it is not known in before how the specific sequence of instructions should look like.
+Therewith, certain instructions must be terminated during runtime, whereas the knowledge is only available at the time when a new instruction is added. For this purpose, the so-called actions are utilized. The actions describe a defined set of operations the co-simulation can perform to other instructions if the events are provided.
 
 
 ```cs
@@ -324,7 +324,7 @@ classDiagram
 
 
 ## MMICoSimulationMMU
-The MMICoSimulationMMU is a project, in which, the MMICoSimulator is encapsulated within a MMU. This project can be used for creating nested, hosting a standalone co-simulation.
+The MMICoSimulationMMU is a project, in which, the MMICoSimulator is encapsulated within an MMU. This project can be used for creating nested, hosting a standalone co-simulation.
 
 
 ```mermaid
@@ -340,11 +340,11 @@ The MMICoSimulationStandalone project provides a standalone co-simulation which 
 
 ## Debugging the Co-Simulation
 
-In general multiple options.
-Hosting the co-simulation as standalone application. Debugging of code.
+In general, there are multiple options for debugging the co-simulation.
+Debugging of code: Hosting the co-simulation as standalone application.
 
 Debugging of results:
 For debugging the co-simulation, the so-called CoSimulationDebugger is provided for the Unity engine.
-Allows to playback the motion and analyze each frame in detail including all steps in the hiearchical execution.
+The scripts allows to playback the motion and analyze each frame in detail including all steps in the hierarchical execution.
 
 ## Known Issues
