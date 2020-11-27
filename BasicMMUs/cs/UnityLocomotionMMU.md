@@ -4,7 +4,7 @@
 The UnityLocomotionMMU is a basic MMU modelling walking behavior.
 The MMU uses global path planning in conjunction with local steering to generate collision-free walk motions. The MMU is based on an animation tree using motion capture data.
 
-![image](uploads/97e98ae1f9d71a05f37633ce23277927/image.png)
+![image](https://github.com/Daimler/MOSIM_Core/wiki/BasicMMUs/cs/CSMMUImages/Locomotion.png)
 
 
 ## Overall Data
