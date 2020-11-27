@@ -5,7 +5,7 @@ The Carry MMU allows to model the corresponding carry behavior for single handed
 The MMU furthermore allows to concurrently handle the left and right hand independently.
 
 
-![image](uploads/0525aa5717d129703c6eeec292d25117/image.png)
+![image](https://raw.githubusercontent.com/wiki/Daimler/MOSIM_Core/BasicMMUs/cs/CSMMUImages/CarryMMU.png?token=AQDBO3RA557CFVXXC2F7DXK7ZH6YC)
 
 ## Overall Data
 
