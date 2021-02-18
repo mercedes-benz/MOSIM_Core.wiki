@@ -1,82 +1,56 @@
-This Page provides an overview of the available documentation of the MOSIM/MMI framework.
+<!-- SPDX-License-Identifier: MIT -->
+# MOSIM_Core
 
 ![mosim](https://mosim.eu/____impro/1/onewebmedia/MOSIM%20Logo%20white%20background%20150.png?etag=%221b8a-5c57fd19%22&sourceContentType=image%2Fpng&ignoreAspectRatio&resize=150%2B84&extract=0%2B7%2B149%2B59)
 
 
-
-# Framework
-- [Setup Guide](https://github.com/Daimler/MOSIM_Core/wiki/MMI-Framework-Setup-Guide)
+This repository contains the Motion Model Interface (MMI) core framework, developed in the context of the MOSIM research project (http://mosim.eu).
+The MOSIM projects aims at generating realistic human motions based on state-of-the-art motion synthesis technologies.
+The framework allows to combine heterogeneous motion synthesis approaches by utilizing modular units referred as Motion Model Units (MMUs).
+These units can be realized in different programming languages and engines.
+The core framework utilizes Apache Thrift for communication and to automatically generate source code files for many programming languages.
 
 ![concept](https://mosim.eu/____impro/1/onewebmedia/Artchitecture.png?etag=W%2F%2217ea6-5d566ea0%22&sourceContentType=image%2Fpng&ignoreAspectRatio&resize=845%2B366&extract=20%2B22%2B801%2B334)
 
-## Language Support
-To date, the MMI framework supports different programming languages out of the box.
+Besides the infrastructure of the core framework, the repository comprises an implementation of the so-called co-simulation as well as basic MMUs.
 
-### CSharp
-- [CSharp Overview](https://github.com/Daimler/MOSIM_Core/wiki/CSharp)
+The MOSIM Framework is provided in four other repositories: The [MOSIM Services](https://github.com/Daimler/mosim_services) contains the implementation of various services, assisting in MMU and Co-Simulator development. The [MOSIM Tools](https://github.com/Daimler/mosim_tools) contains helpful tools, e.g. for MMUGenerator for animation based Unity MMUs. 
+<!--The [MOSIM Demos](https://github.com/Daimler/unitydemo) repository contains integrations to Unity 3D and Unreal Engine containing simple demonstration scenes. -->
+The [MOSIM (meta)](https://github.com/Daimler/mosim) repository is a meta repository, grouping all of the repositories together, providing a deploy functionality and central cloning opportunity.
 
-- [MMU Development Guide C#](https://github.com/Daimler/MOSIM_Core/wiki/CSMMUs)
+## Usage
 
+If you want to **use the framework**, we recommend using the pre-compiled environment, documented in the article [Installing the pre-compiled framework](https://github.com/Daimler/mosim_core/wiki/01_Tutorials/InstallPrecompiled).
 
+If you plan to **develop MMUs** for the MOSIM framework, we recommend starting with the article [MMU Development](https://github.com/Daimler/mosim_core/wiki/01_Tutorials/MMUDevelopment).
 
-### Python
-- [Python Overview](https://github.com/Daimler/MOSIM_Core/wiki/Python)
-
-### C++
-
-Although the basic C++ projects are provided within the repository, a completely running C++ environment is currently not provided. 
-It is planned to release a working C++ version in 12-2020.
+If you plan to **develop Services** for the MOSIM framework, we recommend starting with the article [Service Development](https://github.com/Daimler/mosim_core/wiki/01_Tutorials/ServiceDevelopment).
 
 
-### Java
+If you want to **integrate the MOSIM framework** to your own Unity Scene, we recommend reading the article [Integrating the MOSIM framework](https://github.com/Daimler/mosim_core/wiki/01_Tutorials/IntegratingFramework).
 
-Although the basic Java projects are provided within the repository, a completely running Java environment is currently not provided. 
-It is planned to release a working Java version in q1-2021.
+If you want to **compile the MOSIM framework** from scratch, we recommend reading the article [Compling the MOSIM framework from scratch](https://github.com/Daimler/mosim_core/wiki/01_Tutorials/CompileFramework). 
 
-
-
+The full documentation of the MOSIM framework can be found in the wiki pages for the [technical architecture](https://github.com/Daimler/mosim_core/wiki/02_Architecture/01_home). 
 
 
-## Constraints
-The constraints are an important concept of the MMI framework and required to restrict and define a desired behavior and motion.
-Hereinafter, links to the documentation of the available constraints are provided.
+## Contributing
 
-- [MTranslationConstraintType](https://github.com/Daimler/MOSIM_Core/wiki/01-MTranslationConstraintType)
-- [MInterval](https://github.com/Daimler/MOSIM_Core/wiki/02-MInterval)
-- [MInterval3](https://github.com/Daimler/MOSIM_Core/wiki/03-MInterval3)
-- [MTranslationConstraint](https://github.com/Daimler/MOSIM_Core/wiki/04-MTranslationConstraint)
-- [MRotationConstraint](https://github.com/Daimler/MOSIM_Core/wiki/05-MRotationConstraint)
-- [MGeometryConstraint](https://github.com/Daimler/MOSIM_Core/wiki/06-MGeometryConstraint)
-- [MVelocityConstraint](https://github.com/Daimler/MOSIM_Core/wiki/07-MVelocityConstraint)
-- [MAccelerationConstraint](https://github.com/Daimler/MOSIM_Core/wiki/08-MAccelerationConstraint)
-- [MPathConstraint](https://github.com/Daimler/MOSIM_Core/wiki/09-MPathConstraint)
-- [MJointConstraint](https://github.com/Daimler/MOSIM_Core/wiki/10-MJointConstraint)
-- [MJointPathConstraint](https://github.com/Daimler/MOSIM_Core/wiki/11-MJointPathConstraint)
-- [MPostureConstraint](https://github.com/Daimler/MOSIM_Core/wiki/12-MPostureConstraint)
+We welcome any contributions.
+If you want to contribute to this project, please read the [contributing guide](CONTRIBUTING.md).
 
-# Launcher
-The Launcher represents the entry point of the framework and starts all required components.
+## Code of Conduct
 
-- [Overview](https://github.com/Daimler/MOSIM_Core/wiki/Launcher)
+Please read our [Code of Conduct](https://github.com/Daimler/daimler-foss/blob/master/CODE_OF_CONDUCT.md) as it is our base for interaction.
 
+## License
 
-# CoSimulation
-The so-called co-simulation is the component responsible for orchestrating multiple MMUs and handling respective instructions such as "pick-up object x" or "walk to".
+This project is licensed under the [MIT LICENSE](LICENSE).
 
-- [Overview](https://github.com/Daimler/MOSIM_Core/wiki/CoSimulation)
+## Provider Information
 
+Please visit <https://www.daimler-tss.com/en/imprint/> for information on the provider.
 
-# Basic MMUs
-The MOSIM Core repository comprises a multitude of so-called basic MMUs that model humanoid motions.
-In the following an overview of the MMUs and the corresponding documentation is provided:
-
-- [CarryMMU](https://github.com/Daimler/MOSIM_Core/wiki/CarryMMU)
-- [DefaultMMU](https://github.com/Daimler/MOSIM_Core/wiki/DefaultMMU)
-- [MoveFingersMMU](https://github.com/Daimler/MOSIM_Core/wiki/MoveFingersMMU)
-- [MoveMMU](https://github.com/Daimler/MOSIM_Core/wiki/MoveMMU)
-- [ReachMMU](https://github.com/Daimler/MOSIM_Core/wiki/ReachMMUConcurrent)
-- [ReleaseMMU](https://github.com/Daimler/MOSIM_Core/wiki/ReleaseMMU)
-- [TurnObjectMMU](https://github.com/Daimler/MOSIM_Core/wiki/TurnObjectMMU)
-
-- [UnityIdleMMU](https://github.com/Daimler/MOSIM_Core/wiki/UnityIdleMMU)
-- [UnityLocomotionMMU](https://github.com/Daimler/MOSIM_Core/wiki/UnityLocomotionMMU)
+Notice: Before you use the program in productive use, please take all necessary precautions,
+e.g. testing and verifying the program with regard to your specific use.
+The program was tested solely for our own use cases, which might differ from yours.
