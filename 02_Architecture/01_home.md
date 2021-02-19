@@ -7,7 +7,7 @@ To implement the aforementioned aspects, a standardized framework satisfying the
 
 ## Structure of the documentation
 
-In the page [MOSIM Framework](./architecture) we are describing the general architecture and how it operates from a principle standpoint. The page [technichal architecture](./overview) provides an overview of all components within the MOSIM framework. 
+In the page [MOSIM Framework](./03_architecture) we are describing the general architecture and how it operates from a principle standpoint. The page [technichal architecture](./02_overview) provides an overview of all components within the MOSIM framework. 
 
-For an easier lookup, we provided an [index](./index) of all MOSIM interfaces and datatypes. 
+For an easier lookup, we provided an [index](./07_index) of all MOSIM interfaces and datatypes. 
 
