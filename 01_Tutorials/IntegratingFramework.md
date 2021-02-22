@@ -4,7 +4,7 @@ In order to integrate MOSIM into a Unity environment, the core libraries have to
 
 ## Integration of the Core Framework
 
-In order to integrate the core framework, please either compile or [download]() the compiled MMIUnity.TargetEngine libraries and copy them to a Plugins folder in Unity (e.g. `Assets/Plugins/MMI/`). 
+In order to integrate the core framework, please either compile or [download](https://assar.his.se/nextcloud/index.php/s/DA9DwDjEjH9WPZw) the compiled MMIUnity.TargetEngine libraries and copy them to a Plugins folder in Unity (e.g. `Assets/Plugins/MMI/`). 
 
 ## Hierarchy Requirements
 
