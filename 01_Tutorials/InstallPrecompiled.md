@@ -3,7 +3,7 @@
 The core framework consists of the so-called launcher which starts all further components, Adapters and MMUs.
 The easiest way to run the system, is to use a predefined release package comprising a working environment. If you prefer to build the individual components manually, please consider the respective tutorial on [how to build the framework](./CompileFramework). The MOSIM framework is currently only tested on Windows 10. 
 
-In order to install the precompiled framework, please download the [MMIEnvironment.zip]() and extract the contents to a new folder (e.g. Environment). Inside the released framework, you will find the following structure:
+In order to install the precompiled framework, please download the [MMIEnvironment](https://assar.his.se/nextcloud/index.php/s/DA9DwDjEjH9WPZw) and extract the contents to a new folder (e.g. Environment). Inside the released framework, you will find the following structure:
 - Environment/Launcher - contains the launcher
 - Environment/Adapters - contains the C# and Unity Adapter
 - Environment/MMUs - contains several basic MMUs from our open-source release
