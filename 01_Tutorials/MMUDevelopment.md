@@ -33,7 +33,25 @@ graph TD;
   Object-->Close;
   Object-->Open;
 ```
+## MMU compatibility with behavior and other MMUs
 
+New MMUs can be created to have same base functionality to already existing ones. This is the case where behavior designed for already existing MMUs can be reused. There are two important conditions to fulfill to be able to reuse existing behavior with new MMU:
+1. New MMU have to use same motion type, and
+
+2. runtime parameters must be exactly same.
+
+If runtime parameters can accept some additional values not specified in the existing behavior, then new MMU would run with the old behavior but at limited functionality. In such a case creating new behavior would be beneficial, keeping it backward compatible with older MMUs.
+MMU must implements CheckPrerequisites method, which is the only tool that is used to verify if the MMU can run with the provided runtime parameters, scene state, and scene parameters, if such are required by the MMU. When high-level task is broken down to a low level tasks executed by MMUs, behavior checks data contained in the description.json files attached to the MMUs that represent motion type required for specific action. The first MMU that fulfills task requirements is instantiated and CheckPrerequisites function is run to verify that the MMU can do the job. If CheckPrerequisites returns false, then another MMU is tested.
+
+MMU uses CheckPrerequisites to check availibility of supported scene parameters and returned values could be grouped into two main categories:
+1. Fail1: Scene parameters are not available,
+1. Fail2: Object is too far from the avatar
+
+The error information is returend by LogData list of the response of the CheckPrerequisites function. This information is divided into two parts computer code that should be standardized across MMUs (Fail1, Fail2) and after the semicolon, the message to the end user which should help identifying the source of error.
+
+To make sure new MMU is compatible with existing MMUs from the same motion type, aligning scene parameters can be beneficial. This way scene objects containing constraints or geometrical structure required by MMU can be reused with multiple MMUs. For example MMU realizing sitting on a chair might require from the chair object to describe by constraints where is the seat, from which sides it is accessible (consider armchair and a stool), is there a backrest and if there is where it is located. In this context it is important to check scene parameters required by existing MMUs, and their interpretation. For example, grasping points should follow general specification to make sure every object can be grasped by various grasping MMUs, without need for definition of additional scene parameters.
+
+This is not yet part of any standard, but scene objects containing meta information/constraints that are intended for the use by MMUs could be to some extent standardized so that scene objects can support multiple MMUs, and not be MMU specific. MMU should never require scene parameters set to be fixed to a required set. The list of scene parameters can be arbitrarily long and use of MMU should not limit adding extra parameters to the object, which if not needed by the MMU should be simply neglected. For example grasping MMU might require grasping points definition on a chair, at the same time it does not care about seat location or armrest locations, which might be used by sitting down MMU or some other MMU.
 
 ## Nativ MMU Development
 
