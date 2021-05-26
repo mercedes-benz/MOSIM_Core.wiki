@@ -10,9 +10,9 @@ In this documentation, we introduce the MOSIM Framework, document the API, and p
 The following list describes the new sidebar.
 
 * [Introduction](./Introduction)
-  * What is the MOSIM Framework?
+  * [What is the MOSIM Framework?](./Introduction#what-is-the-mosim-framework)
+  * [Components of the Framework](./Components-of-the-Framework)
   * RPCs with Apache Thrift
-  * Components of the Framework
 * Documentation 
   * Setting up the MMI-Environment
       * Setup Releases
