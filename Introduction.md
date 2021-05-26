@@ -15,6 +15,15 @@ The MOSIM Framework aims to separate motion simulation, task description, and be
   * based on the current state of the simulation
   * with different techniques (e.g. kinematic models, physical simulations, neural networks)
   * and provide the result in discrete time steps (e.g. new pose based on a simulation duration of 0.03 seconds)
+* A **Co-Simulation** is used to
+  * schedule the execution of MMUs
+  * combine results of parallel executed MMUs
+  * manage constraints of MMUs
+* A **Behavior Model** is used to 
+  * incorporate higher-level task descriptions
+  * provide information on the parameterization of MMUs to the co-simulator
+  * create a logical order of MMUs to solve a higher-level task
+
 
 As these frameworks are implemented in various programming languages, remote procedure calls with the [Apache Thrift](https://thrift.apache.org/) software are used to communicate between components. 
 
