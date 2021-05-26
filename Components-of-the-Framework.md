@@ -10,13 +10,17 @@ The term **Target Engine** is used to describe the central clock and entity cont
 
 <details>
 <summary>More Information</summary>
+
 The target engine contains the specific target avatar that is to be simulated. It initializes a new session in the MOSIM Framework with the anthropomorphic description of the target avatar. It provides a scene access service and a scene manipulation service to enable engine agnostic interaction with the scene graph. During the simulation, it provides the central clock to and queries frames from the co-simulation with the `DoStep` method of the co-simulator (see below). 
 
 Relevant interface functions: 
+
 * MSceneAccess
 * MSceneManipulationService
 * MAvatarDescription
 * MCoSimulator
+
+***
 
 </details>
 
@@ -25,21 +29,39 @@ Motion Model Units (MMUs) simulate motions for specific tasks. MMUs are not stat
 
 <details>
 <summary>More Information</summary>
+
 A MMU has to implement the `MotionModelUnit` interface containing the following functions: 
+
 * Initialize
 * AssignInstruction
 * DoStep
 * ...
 
 Relevant Interface Functions: 
-* ...
+* MotionModelUnit
+* MSimulationState
+* MSimulationResult
+
+
+***
+
 </details>
 
 ### Co-Simulation
-A co-simulation is utilized 
+A co-simulation is utilized to orchestrate the specific scheduling and execution of MMUs. It implements the same functional interface as a MMU. It utilizes boundary constraints of MMUs to schedule the execution and combines the result of different MMUs to produce a single output pose per frame to be visualized in the target engine. A single instance of a co-simulator always simulates a single humanoid target avatar. The co-simulator does not simulate any other entities in the scene (e.g. robots, production line, etc.). 
 
 <details>
 <summary>More Information</summary>
+The Co-Simulation should provide an additional co-simulator access service to enable communication with the behavior modeling. Although different implementations of a co-simulation are possible, a reference implementation was provided. This reference implementation utilizes a hierarchical execution scheme. 
+
+Relevant Interface Functions: 
+* MotionModelUnit
+* MSimulationState
+* MSimulationResult
+
+
+***
+
 </details>
 
 ### Behavior Modelling 
