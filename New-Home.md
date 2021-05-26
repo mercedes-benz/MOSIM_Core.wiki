@@ -1,0 +1,5 @@
+![mosim](https://mosim.eu/____impro/1/onewebmedia/MOSIM%20Logo%20white%20background%20150.png?etag=%221b8a-5c57fd19%22&sourceContentType=image%2Fpng&ignoreAspectRatio&resize=150%2B84&extract=0%2B7%2B149%2B59)
+
+The MOSIM Framework is an open modular framework for efficient and interactive simulation and analysis of realistic human motions for professional applications. It provides a simulation environment to combine task descriptions with behavior modeling and motion simulation in a modular and extendible fashion. 
+
+In this documentation, we introduce the MOSIM Framework, document the API, and provide extensive documentation on the usage of the framework. Please use the navigation bar on the right for further information. 
