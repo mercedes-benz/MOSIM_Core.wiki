@@ -58,7 +58,7 @@ Relevant Interface Functions:
 * MotionModelUnit
 * MSimulationState
 * MSimulationResult
-
+* ...
 
 ***
 
@@ -77,9 +77,16 @@ Relevant Interface Functions:
 </details>
 
 ### Services
+Services are used to encapsulate functionality that is required by different MMUs. For example, inverse kinematics (IK) solvers, path planning, motion blending, and retargeting are steps that many MMUs require. In order to re-use this functionality, several service interfaces are defined for these common tasks. In addition, a generic service interface was proposed to enable further implementation of services. 
 
 <details>
 <summary>More Information</summary>
+There are different service interfaces, providing very specific functionality. In addition, there is a generic interface, to enable the further extension of new services without the requirement to change the core framework. 
+
+Relevant Interface Functions:
+* ...
+
+*** 
 </details>
 
 ### Adapters 
