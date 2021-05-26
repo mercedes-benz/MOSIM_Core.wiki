@@ -3,3 +3,30 @@
 The MOSIM Framework is an open modular framework for efficient and interactive simulation and analysis of realistic human motions for professional applications. It provides a simulation environment to combine task descriptions with behavior modeling and motion simulation in a modular and extendible fashion. 
 
 In this documentation, we introduce the MOSIM Framework, document the API, and provide extensive documentation on the usage of the framework. Please use the navigation bar on the right for further information. 
+
+
+## New Sidebar
+
+The following list describes the new sidebar.
+
+* Introduction
+  * What is the MOSIM Framework?
+  * RPCs with Apache Thrift
+  * Components of the Framework
+* Documentation 
+  * Setting up the MMI-Environment
+      * Setup Releases
+      * Target Engine
+      * Manual Compilation
+  * MMU Development
+     * From MoCap to MMU
+     * Introduction to Unity Animators
+     * MMUs in Unity
+     * MMUs in Python
+     * MMUs in C#
+  * Target Engine Integration 
+    * Integration in Unity
+    * Integration in UE4
+    * Integration in 3rd Party Engines
+  * Service Development
+* API - Reference
