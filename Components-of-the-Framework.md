@@ -90,31 +90,64 @@ Relevant Interface Functions:
 </details>
 
 ### Adapters 
+If the MMUs are realized as separate standalone applications, each MMU must implement the communication by itself, which induces potential error sources and implementation overhead. As a result, Adapters are proposed to encapsulate this overhead. Adapters are a proxy for the communication with MMUs, registering them at the central registry (see below), managing the scene synchronization including (optionally) buffering the scene, and managing connections to services and other entities in the MOSIM Framework. Adapters are language-specific (e.g. C# adapter, Unity adapter, python adapter) and thus allow for direct inter-process communication with MMUs. It is possible to write custom adapters for custom frameworks (e.g. a RAMSIS adapter). 
 
 <details>
 <summary>More Information</summary>
+A reference implementation of several adapters is provided. Most of them expect a MMU directory, containing resources (e.g. dll-files) and MMU descriptions in a textual json format. The python adapter is an exception, as python MMUs require highly specified python environments and, in case of python 3, import rules are very strict with respect to the file structure. 
+
+Relevant Interface Functions: 
+* ...
+
+*** 
+
 </details>
 
 ### Launcher (Registry)
+The launcher serves two purposes. First of all, as the MOSIM Framework consists of several, distinct components that have to be started as individual programs, the launcher provides functionality to automatically start all adapters, services, and MMUs. The second purpose is to be a central registry. All components communicate over the thrift-software and hence over a TCP/IP connection. The registry gathers all components including their IP-address and port to access the component. 
 
 <details>
 <summary>More Information</summary>
+...
+
+Relevant Interface functions:
+* ...
+
+*** 
 </details>
 
 ### Middleware: Apache Thrift
+Unlike traditional simulation techniques (e.g. for cyber-physical systems using FMI), motion modeling and simulation techniques are not all implemented in C and cannot be wrapped easily in binary *.dll files with C-headers. In order to be able to combine a heterogeneous set of methods and frameworks, the method of remote procedure calls using the Apache thrift software was chosen. Several data types and functional interfaces are defined in the thrift meta-language and allow the communication with remote function calls over a TCP/IP connection.
+
 
 <details>
 <summary>More Information</summary>
+...
+
+*** 
 </details>
 
 ### Intermediate Skeleton and Retargeting
+There is no consensus on how a digital human model is represented. However, many solutions utilize kinematic models using a hierarchy of different joints. In order to be able to transfer human motion, there has to be at least a consensus between the exchanging partners, on how the motion is represented. For this purpose, we proposed a new description of skeletal hierarchies and defined a specific hierarchy (intermediate skeleton) which is utilized to allow efficient and fast exchange of motion information. In order to assist MMU developers, a retargeting service and configuration tool was developed. 
 
 <details>
 <summary>More Information</summary>
+
+Relevant Interface Functions:
+* MSkeletonAccess
+* MRetargetingService
+* MAvatarDescription
+* MAvatarPosture, MAvatarPostureValues
+* MJoint, MJointType, MChannels
+
+*** 
+
 </details>
 
+### Coordinate Systems
+There has to be a consensus of the coordinate system and the semantics of global axes. For the MOSIM framework, a left-handed coordinate system using the X-Axis as left, Y-Axis as up and Z-Axis as forward was chosen. 
 
 <details>
-<summary>Test</summary>
-This is a test. 
+<summary>More Information</summary>
+
 </details>
