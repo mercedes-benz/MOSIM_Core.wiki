@@ -1,0 +1,91 @@
+## Overview
+
+The proposed framework comprises several components interconnected by a platform independent middleware. The following figure visualizes the overall framework and the involved components. 
+
+![image](uploads/27e68f11c9288f10bd3e7803775c158d/image.png)
+
+## Components
+### Target Engine
+The term **Target Engine** is used to describe the central clock and entity containing the scene-graph. It is the end-point using the MOSIM Framework to simulate a specific digital human model (target avatar) and is responsible for visualizing the scene and human model. It provides functionality in a communication layer to access the scene-graph and processes changes to the scene-graph triggered by the MOSIM Framework. 
+
+<details>
+<summary>More Information</summary>
+The target engine contains the specific target avatar that is to be simulated. It initializes a new session in the MOSIM Framework with the anthropomorphic description of the target avatar. It provides a scene access service and a scene manipulation service to enable engine agnostic interaction with the scene graph. During the simulation, it provides the central clock to and queries frames from the co-simulation with the `DoStep` method of the co-simulator (see below). 
+
+Relevant interface functions: 
+* MSceneAccess
+* MSceneManipulationService
+* MAvatarDescription
+* MCoSimulator
+
+</details>
+
+### Motion Model Unit (MMU)
+Motion Model Units (MMUs) simulate motions for specific tasks. MMUs are not stateless and have to implement the `MotionModelUnit` interface. Sessions have to be initialized with an anthropometric description of the specific avatar that has to be simulated. Instructions have to be assigned to the MMU through the co-simulator to provide context to the MMU and a goal (e.g. where to reach to, where to walk to, etc.). MMUs can utilize services to solve additional tasks, e.g. for path-planning, inverse-kinematics, and posture blending. 
+
+<details>
+<summary>More Information</summary>
+A MMU has to implement the `MotionModelUnit` interface containing the following functions: 
+* Initialize
+* AssignInstruction
+* DoStep
+* ...
+
+Relevant Interface Functions: 
+* ...
+</details>
+
+### Co-Simulation
+A co-simulation is utilized 
+
+<details>
+<summary>More Information</summary>
+</details>
+
+### Behavior Modelling 
+
+<details>
+<summary>More Information</summary>
+</details>
+
+### High-Level Task Description
+
+<details>
+<summary>More Information</summary>
+</details>
+
+### Services
+
+<details>
+<summary>More Information</summary>
+</details>
+
+### Adapters 
+
+<details>
+<summary>More Information</summary>
+</details>
+
+### Launcher (Registry)
+
+<details>
+<summary>More Information</summary>
+</details>
+
+### Middleware: Apache Thrift
+
+<details>
+<summary>More Information</summary>
+</details>
+
+### Intermediate Skeleton and Retargeting
+
+<details>
+<summary>More Information</summary>
+</details>
+
+
+<details>
+<summary>Test</summary>
+This is a test. 
+</details>
