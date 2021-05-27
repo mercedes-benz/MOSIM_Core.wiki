@@ -30,3 +30,4 @@ The following list describes the new sidebar.
     * Integration in 3rd Party Engines
   * Service Development
 * API - Reference
+* Known Issues
