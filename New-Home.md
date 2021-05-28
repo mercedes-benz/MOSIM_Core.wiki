@@ -12,7 +12,7 @@ The following list describes the new sidebar.
 * [Introduction](./Introduction)
   * [What is the MOSIM Framework?](./Introduction#what-is-the-mosim-framework)
   * [Components of the Framework](./Components-of-the-Framework)
-  * RPCs with Apache Thrift
+  * [RPCs with Apache Thrift](./RPCs-with-Apache-Thrift)
 * Documentation 
   * Setting up the MMI-Environment
       * Setup Releases
