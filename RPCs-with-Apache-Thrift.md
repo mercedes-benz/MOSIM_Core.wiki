@@ -75,4 +75,14 @@ For this to work, however, there have to be two things ensured first: 1. there h
 
 Any interface implementing a thrift service can be hostet, but no interface is hosted automatically. To allow for good communication between remote clients and servers, there should be an agreement of transport layer and protocol. Throughout the MOSIM framework, we relied on the TBufferedTransport and TCompactProtocol. 
 
-In order to host a service, it has to be manually started in the server component. 
+In order to host a service, it has to be manually started in the server component. In addition to the server components (socket, transport, protocol), it requires an actual implementation of the service. 
+
+```cs
+// ...
+// MSkeletonAccess.Iface processor = ... ; // place instance of an implementing class here
+TServerTransport = new TServerSocket(port);
+var transport = new BufferedTransportFactory();
+var protocol = new TCompactProtocol.Factory();
+var Server = new TThreadPoolServer(processor, serverTransport, transport, protocol);
+Server.Serve();
+```
