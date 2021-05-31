@@ -21,6 +21,7 @@ The following list describes the new sidebar.
   * MMU Development
      * From MoCap to MMU
      * Introduction to Unity Animators
+     * [MMU Generator](https://github.com/Daimler/MOSIM_Tools/wiki/MMUGenerator)
      * MMUs in Unity
      * MMUs in Python
      * MMUs in C#
