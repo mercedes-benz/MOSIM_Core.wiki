@@ -17,7 +17,7 @@ The following list describes the new sidebar.
   * Setting up the MMI-Environment
       * [Setup Releases](https://github.com/Daimler/mosim_core/wiki/InstallPrecompiled)
       * [Target Engine (Unity)](https://github.com/Daimler/mosim_core/wiki/IntegratingFramework)
-      * [Manual Compilation]((https://github.com/Daimler/mosim_core/wiki/CompileFramework)
+      * [Manual Compilation](https://github.com/Daimler/mosim_core/wiki/CompileFramework)
   * MMU Development
      * From MoCap to MMU
      * Introduction to Unity Animators
