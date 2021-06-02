@@ -10,7 +10,7 @@ In order to be able to deploy the framework, you need to have the following soft
 In order to compile the framework and compile all components (Launcher, MMUs, Adapters, Services) from scratch, we recommend cloning the MOSIM meta git using
 
 ```
-meta git clone git@github.com:Daimler/MOSIM.git
+meta git clone https://github.com/Daimler/MOSIM.git
 ```
 
 This will not only clone the main deploy functionality but the MOSIM Core, Services, Tools and Demos folder as well. 
