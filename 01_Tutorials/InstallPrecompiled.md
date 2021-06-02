@@ -13,7 +13,7 @@ To start the framework, please execute the Launcher. Upon first execution, it wi
 
 ![image](uploads/3ccd910c43e8fc8f76184f4f0f4ae2cc/image.png)
 
-For more information on the launcher, please consider the [Launcher documentation](../02_Architecture/06_launcher/Launcher).
+For more information on the launcher, please consider the [Launcher documentation](./Launcher).
 
 <!-- In general, for each programming language the MMIStandard artificat is generated.
 This artifact comprises the auto-generated code by Thrift. 
