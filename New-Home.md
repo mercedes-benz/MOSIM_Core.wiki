@@ -15,9 +15,9 @@ The following list describes the new sidebar.
   * [RPCs with Apache Thrift](./RPCs-with-Apache-Thrift)
 * Documentation 
   * Setting up the MMI-Environment
-      * Setup Releases
-      * Target Engine
-      * Manual Compilation
+      * [Setup Releases](https://github.com/Daimler/mosim_core/wiki/InstallPrecompiled)
+      * [Target Engine (Unity)](https://github.com/Daimler/mosim_core/wiki/IntegratingFramework)
+      * [Manual Compilation]((https://github.com/Daimler/mosim_core/wiki/CompileFramework)
   * MMU Development
      * From MoCap to MMU
      * Introduction to Unity Animators
