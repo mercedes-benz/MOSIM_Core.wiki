@@ -160,7 +160,7 @@ The repository contains an application named DebugAdapter which can be used for 
 The core idea of the DebugAdapter is to host a virtual adapter in debug mode which incorporates the desired MMU as direct project reference. The Adapter just acts as a proxy forwarding the commands. 
 The adapter actively registers at the central MMIRegister and handles incoming requests, which will be forwarded to the MMU.
 Ultimately, this allows to debug the created MMUs.
-For Unity MMU a similar mechanism is integrated in the [MMUGenerator](https://github.com/Daimler/MOSIM_Tools/wiki/MMUGenerator).
+For Unity MMU a similar mechanism is integrated in the [MMUGenerator](https://github.com/Daimler/MOSIM_Tools/wiki/MMUGenerator-Version-1).
 
 
 Below the DebugAdapter example class is illustrated.
@@ -191,7 +191,7 @@ By switching the application type from library to console application, the virtu
 ### Unity specifics
 Since Unity MMUs heavily rely on the Unity engine and its functionality, the MMUs consists of two parts:
 First, the source code in C#. Second, AssetBundle files which contain resources of the UnityEngine (e.g. the digital human model, GameObjects). The development of UnityMMUs should be done using the MMUGenerator.
-The MMUGenerator has a separate [wiki entry](https://github.com/Daimler/MOSIM_Tools/wiki/MMUGenerator).
+The MMUGenerator has a separate [wiki entry](https://github.com/Daimler/MOSIM_Tools/wiki/MMUGenerator-Version-1).
 
 
 
@@ -214,7 +214,7 @@ if __name__ == "__main__":
 
 ## MMU Development using the MMUGenerator
 
-We provide an open-source Generator for MMUs integrated in Unity. This generator can assist in packaging and distributing animation-based motion models from Unity. For more information, please consider the documentation of the [MMU Generator](https://github.com/Daimler/MOSIM_Tools/wiki/MMUGenerator)
+We provide an open-source Generator for MMUs integrated in Unity. This generator can assist in packaging and distributing animation-based motion models from Unity. For more information, please consider the documentation of the [MMU Generator](https://github.com/Daimler/MOSIM_Tools/wiki/MMUGenerator-Version-1)
 
 ## Motion Transfer
 
