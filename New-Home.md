@@ -29,6 +29,7 @@ The following list describes the new sidebar.
     * Integration in Unity
     * Integration in UE4
     * Integration in 3rd Party Engines
-  * Service Development
-* API - Reference
+  * [Service Development](https://github.com/Daimler/mosim_core/wiki/ServiceDevelopment)
+* List of [Basic MMUs](https://github.com/Daimler/MOSIM_Core/wiki/mmu_home)
+* API - Reference (https://github.com/Daimler/MOSIM_Core/wiki/07_index)
 * Known Issues
