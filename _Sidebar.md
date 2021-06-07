@@ -1,10 +1,11 @@
-MOSIM Documentation
+# MOSIM Documentation
 
-* [Introduction](./Introduction)
-  * [What is the MOSIM Framework?](./Introduction#what-is-the-mosim-framework)
+## Introduction
+  * [What is the MOSIM Framework?](./Introduction)
   * [Components of the Framework](./Components-of-the-Framework)
   * [RPCs with Apache Thrift](./RPCs-with-Apache-Thrift)
-* Documentation 
+
+## Documentation 
   * Setting up the MMI-Environment
       * [Setup Releases](https://github.com/Daimler/mosim_core/wiki/InstallPrecompiled)
       * [Target Engine (Unity)](https://github.com/Daimler/mosim_core/wiki/IntegratingFramework)
@@ -21,6 +22,6 @@ MOSIM Documentation
     * Integration in UE4
     * Integration in 3rd Party Engines
   * [Service Development](https://github.com/Daimler/mosim_core/wiki/ServiceDevelopment)
-* List of [Basic MMUs](https://github.com/Daimler/MOSIM_Core/wiki/mmu_home)
-* [API - Reference](https://github.com/Daimler/MOSIM_Core/wiki/07_index)
-* Known Issues
+## List of [Basic MMUs](https://github.com/Daimler/MOSIM_Core/wiki/mmu_home)
+## [API - Reference](https://github.com/Daimler/MOSIM_Core/wiki/07_index)
+## Known Issues
