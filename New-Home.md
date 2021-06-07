@@ -31,5 +31,5 @@ The following list describes the new sidebar.
     * Integration in 3rd Party Engines
   * [Service Development](https://github.com/Daimler/mosim_core/wiki/ServiceDevelopment)
 * List of [Basic MMUs](https://github.com/Daimler/MOSIM_Core/wiki/mmu_home)
-* API - Reference (https://github.com/Daimler/MOSIM_Core/wiki/07_index)
+* [API - Reference](https://github.com/Daimler/MOSIM_Core/wiki/07_index)
 * Known Issues
