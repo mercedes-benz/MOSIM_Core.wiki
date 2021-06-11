@@ -1,4 +1,4 @@
-# How to get motion file
+# How to get motion files
 The first part describes how to get the motion file. One way to get the file is to execute this motion yourself and record it with a motion capture system. Common systems for this are for example the motion capture system from Xsens. In addition to the motion capture suit, Xsens also provides the software to capture, record and process the motion. After a successful capture, the motion is stored in MVN's own file format and can be processed in the program as desired. The recording can be cut in such a way that only the necessary motion for the animation is preserved. Finally, the finished edited motion must be exported as an FBX file.
 
 Another way to get the motion file is to use motion libraries, which contain a set of animation files that can usually be purchased. The important thing here is that the file is a FBX format to use it for building a MMU.
