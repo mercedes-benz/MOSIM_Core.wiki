@@ -12,7 +12,7 @@
       * [Manual Compilation](https://github.com/Daimler/mosim_core/wiki/CompileFramework)
   * MMU Development
      * [From MoCap to MMU](https://github.com/Daimler/MOSIM_Core/wiki/From-MoCap-to-MMU)
-     * Introduction to Unity Animators
+     * [Introduction to Unity Animators](https://github.com/Daimler/MOSIM_Core/wiki/Introduction-to-Unity-Animators)
      * [MMU Generator](https://github.com/Daimler/MOSIM_Tools/wiki/MMU-Generator)
      * MMUs in Unity
      * MMUs in Python
