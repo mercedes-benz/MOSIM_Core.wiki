@@ -2,7 +2,7 @@
 
 Unity uses a state-machine allowing to combine different animation clips and blend trees with simple transitions. Using the animator and additional scripting, simple animation clips can be combined to simulate more complex behavior. For example, we can combine three individual clips waving to the front, left, and right in a blend tree and combine them, depending on the goal direction relative to the current forward-facing direction. 
 
-![Mecanim Animator Controller from the Unity Manual | width=50%](IntroUnity/AnimationController.png)
+![Mecanim Animator Controller from the Unity Manual | width=250](IntroUnity/AnimationController.png)
 
 Although you can utilize MMUs to execute simple animation clips, using such standard tools as the Unity Animator Controllers are beneficial in multiple relations: 
 1. it is computationally more efficient
