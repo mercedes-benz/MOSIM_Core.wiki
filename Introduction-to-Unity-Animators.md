@@ -2,7 +2,7 @@
 
 Unity uses a state-machine allowing to combine different animation clips and blend trees with simple transitions. Using the animator and additional scripting, simple animation clips can be combined to simulate more complex behavior. For example, we can combine three individual clips waving to the front, left, and right in a blend tree and combine them, depending on the goal direction relative to the current forward-facing direction. 
 
-![Mecanim Animator Controller from the Unity Manual](https://docs.unity3d.com/uploads/Main/MecanimAnimatorControllerWindow.png)
+![Mecanim Animator Controller from the Unity Manual](IntroUnity/AnimationController.png)
 
 Although you can utilize MMUs to execute simple animation clips, using such standard tools as the Unity Animator Controllers are beneficial in multiple relations: 
 1. it is computationally more efficient
@@ -34,13 +34,22 @@ Inside the animation details, looping can be controlled as well.
 ![Humanoid Settings](IntroUnity/AnimationSettings.png)
 
 ### Creating an Animation Controller and Blend Tree
-* create a new animation controller
-* create a new idle state
-* create a new blend tree (linear)
-* set blending weight to -1 (right), 0 (front-facing), +1 (left) waving
-* renaming blending weight to WaveBlend, setting transition to idle
+As described above, the animation controller is a state-machine allowing to blend and combine different animation clips. In order to create a new animation controller select the "Assets" - "Create" - "Animation Controller" dialogue either from the Unity menu or by right-clicking into the project folder. 
+
+Inside the animation controller, states representing individual animation clips, blend trees, or sub-controllers can be created by right-clicking into the controller graph window. It is possible to add transitions between states by right-clicking on the state and selecting "Make Transition". The inspector displays information about animation states or transitions, depending on the selection in the main window. 
+
+![Animation Controller Panels](IntroUnity/AnimationControllerPanels.png)
+
+If an animation clip is configured to be looping, the animation state will be constantly active, until a transition condition is true. If the animations are not looping (e.g. in the examples blend-tree), there will be an outgoing transition as soon as the animation is finished. There always has to be a default state defined. This usually is something similar to "idle" animation. Blend trees can be default states as well. The default state is highlighted in orange. If a transition is set to "Has Exit Time", it will perform a linear blending over time to the next animation state. The blending window can be configured. If the flag is not set, there will be no blending and the new animation state will start to play at the next engine update. It is possible to tie transitions to conditions via parameters. It is possible to define float, int, bool and trigger parameters. Trigger parameters can be used to trigger the "start" of an animation type. For the other parameters, conditions can be defined with "greater", "less", "equal" and "nonequal" operations.  Parameters can be created left to the main controller window. 
+
+![Transition Details](IntroUnity/TransitionDetails.png)
+
+To enter a blend tree, double-click on the blend tree. To exit a blend tree, select the "Base Layer" on the top of the main animator window. There are multiple blending functions, which are described in the Unity documentation (https://docs.unity3d.com/Manual/class-BlendTree.html). Here, we will only discuss linear one-dimensional blending. The blend tree was set up to play the front-waving animation at a blending factor of 0, the right-waving at a blending factor of -1 and the left-waving at a blending factor of 1. The blending factor (blend wave) should not be set to values larger than 1 or smaller than -1. Values between 0 and 1 will result in a simple linear blending of the poses of the front-waving and left-waving animations for every frame. In order to set the blending thresholds to specific values, the "Automate thresholds" option must be disabled. Inside the blend tree, there are options to reverse and speed up the animation, as well as mirroring the animation from left-to-right and vice versa. The blending factor will not accommodate for time on its own. If the goal is to simulate acceleration (e.g. transitioning from walking to running), please ensure, that the blending factor is changed smoothly. 
+
+![Blend Tree](IntroUnity/BlendTree.png)
 
 ### Creating an example script to test waving
+
 * create a new monobehavior
 * get goal direction in local coordinates
 * set blending weight based on normalized goal direction
