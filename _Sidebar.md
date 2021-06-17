@@ -26,6 +26,8 @@
     * Concept of the Intermediate Skeleton
     * Retargeting Service
     * Retargeting Configurator
+    * Retargeting in Unity
+    * Retargeting in UE4
 ## List of [Basic MMUs](https://github.com/Daimler/MOSIM_Core/wiki/mmu_home)
 ## [API - Reference](https://github.com/Daimler/MOSIM_Core/wiki/07_index)
 ## Known Issues
