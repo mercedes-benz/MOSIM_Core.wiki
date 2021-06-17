@@ -22,6 +22,10 @@
     * Integration in UE4
     * Integration in 3rd Party Engines
   * [Service Development](https://github.com/Daimler/mosim_core/wiki/ServiceDevelopment)
+  * Intermediate Skeleton & Retargeting
+    * Concept of the Intermediate Skeleton
+    * Retargeting Service
+    * Retargeting Configurator
 ## List of [Basic MMUs](https://github.com/Daimler/MOSIM_Core/wiki/mmu_home)
 ## [API - Reference](https://github.com/Daimler/MOSIM_Core/wiki/07_index)
 ## Known Issues
