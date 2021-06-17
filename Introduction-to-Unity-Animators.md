@@ -15,7 +15,7 @@ The resulting MMU would be not only able to replay a single motion capture clip 
 Unity Animator Controllers are further described in the [Unity Manual](https://docs.unity3d.com/Manual/class-AnimatorController.html)
 
 ## Example Unity Animator: Waving
-As an example, we created a Waving MMU, which should wave in the direction of a goal in front of the character. For this purpose, three motion capture clips have been capture, post-processed and exported as FBX files. See [From MoCap to MMU](./From-MoCap-to-MMU) for more information.
+As an example, we created a Waving MMU, which should wave in the direction of a goal in front of the character. For this purpose, three motion capture clips have been capture, post-processed and exported as FBX files. See [From MoCap to MMU](./From-MoCap-to-MMU) for more information. The example assets for the Unity Animator example can be downloaded as a [Unitypackage](./IntroUnity/ExampleUnityWaving.unitypackage). 
 
 ### Importing Animations into Unity
 In order to import an FBX to Unity, simply drag and drop it from the windows file explorer to the project tab or use the "Assets" - "Import a new Asset" dialogue from the Unity menu. 
