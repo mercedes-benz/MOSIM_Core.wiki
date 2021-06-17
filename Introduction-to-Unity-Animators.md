@@ -18,10 +18,20 @@ Unity Animator Controllers are further described in the [Unity Manual](https://d
 As an example, we created a Waving MMU, which should wave in the direction of a goal in front of the character. For this purpose, three motion capture clips have been capture, post-processed and exported as FBX files. See [From MoCap to MMU](./From-MoCap-to-MMU) for more information.
 
 ### Importing Animations into Unity
-* Importing FBX
-* Setting humanoid Rig
-* duplicating animation clips
-* baking position / setting position
+In order to import an FBX to Unity, simply drag and drop it from the windows file explorer to the project tab or use the "Assets" - "Import a new Asset" dialogue from the Unity menu. 
+
+After importing, the FBX file will appear as an asset in your Unity project tab. In order for animations to work properly inside the Unity (Mechanim) animation system, please ensure that both, the asset containing the animation and, if used, the asset containing the avatar are set to the humanoid skeleton. For this, select the asset, and select "Humanoid" as the Animation Type. Afterwards, press "Apply". 
+
+![Humanoid Settings](IntroUnity/HumanoidInspector.png)
+
+In some cases, e.g. when importing animations from Blender, a single FBX file can contain multiple animations. In order to be able to edit the animations, you can extract them from the asset by selecting an animation, and duplicating it by pressing <ctrl>+<d> or selecting "Edit"-"Duplicate" from the menu. It will create a duplication of the animation outside of the asset, which is editable, can be renamed, cutted, or looped. For more information, please consider the Unity documentation on [Animations](https://docs.unity3d.com/Manual/AnimationClips.html). 
+
+![Humanoid Settings](IntroUnity/MultiAnimations.png)
+
+Root motion will be usually transferred to the main transform of the avatar. If you want to keep the root movement in the animation, please select the "Bake into Pose" option from the inspector window with the animation details. For more information, please consider the [Unity Documentation](https://docs.unity3d.com/Manual/RootMotion.html)
+Inside the animation details, looping can be controlled as well. 
+
+![Humanoid Settings](IntroUnity/AnimationSettings.png)
 
 ### Creating an Animation Controller and Blend Tree
 * create a new animation controller
