@@ -2,7 +2,7 @@
 
 Unity uses a state-machine allowing to combine different animation clips and blend trees with simple transitions. Using the animator and additional scripting, simple animation clips can be combined to simulate more complex behavior. For example, we can combine three individual clips waving to the front, left, and right in a blend tree and combine them, depending on the goal direction relative to the current forward-facing direction. 
 
-<img alt="Mecanim Animator Controller from the Unity Manual" src="IntroUnity/AnimationController.png" width="50%" />
+<img alt="Mecanim Animator Controller from the Unity Manual" src="IntroUnity/AnimationController.png" width="60%" />
 
 Although you can utilize MMUs to execute simple animation clips, using such standard tools as the Unity Animator Controllers are beneficial in multiple relations: 
 1. it is computationally more efficient
@@ -22,16 +22,16 @@ In order to import an FBX to Unity, simply drag and drop it from the windows fil
 
 After importing, the FBX file will appear as an asset in your Unity project tab. In order for animations to work properly inside the Unity (Mechanim) animation system, please ensure that both, the asset containing the animation and, if used, the asset containing the avatar are set to the humanoid skeleton. For this, select the asset, and select "Humanoid" as the Animation Type. Afterwards, press "Apply". 
 
-![Humanoid Settings](IntroUnity/HumanoidInspector.png)
+<img alt="Humanoid Settings" src="IntroUnity/HumanoidInspector.png" width="50%" />
 
 In some cases, e.g. when importing animations from Blender, a single FBX file can contain multiple animations. In order to be able to edit the animations, you can extract them from the asset by selecting an animation, and duplicating it by pressing <ctrl>+<d> or selecting "Edit"-"Duplicate" from the menu. It will create a duplication of the animation outside of the asset, which is editable, can be renamed, cutted, or looped. For more information, please consider the Unity documentation on [Animations](https://docs.unity3d.com/Manual/AnimationClips.html). 
 
-![Humanoid Settings](IntroUnity/MultiAnimations.png)
+<img alt="Humanoid Settings" src="IntroUnity/MultiAnimations.png" width="100%" />
 
 Root motion will be usually transferred to the main transform of the avatar. If you want to keep the root movement in the animation, please select the "Bake into Pose" option from the inspector window with the animation details. For more information, please consider the [Unity Documentation](https://docs.unity3d.com/Manual/RootMotion.html)
 Inside the animation details, looping can be controlled as well. 
 
-![Humanoid Settings](IntroUnity/AnimationSettings.png)
+<img alt="Humanoid Settings" src="IntroUnity/AnimationSettings.png" width="50%" />
 
 ### Creating an Animation Controller and Blend Tree
 As described above, the animation controller is a state-machine allowing to blend and combine different animation clips. In order to create a new animation controller select the "Assets" - "Create" - "Animation Controller" dialogue either from the Unity menu or by right-clicking into the project folder. 
@@ -42,7 +42,7 @@ Inside the animation controller, states representing individual animation clips,
 
 If an animation clip is configured to be looping, the animation state will be constantly active, until a transition condition is true. If the animations are not looping (e.g. in the examples blend-tree), there will be an outgoing transition as soon as the animation is finished. There always has to be a default state defined. This usually is something similar to "idle" animation. Blend trees can be default states as well. The default state is highlighted in orange. If a transition is set to "Has Exit Time", it will perform a linear blending over time to the next animation state. The blending window can be configured. If the flag is not set, there will be no blending and the new animation state will start to play at the next engine update. It is possible to tie transitions to conditions via parameters. It is possible to define float, int, bool and trigger parameters. Trigger parameters can be used to trigger the "start" of an animation type. For the other parameters, conditions can be defined with "greater", "less", "equal" and "nonequal" operations.  Parameters can be created left to the main controller window. 
 
-![Transition Details](IntroUnity/TransitionDetails.png)
+<img alt="Transition Details" src="IntroUnity/TransitionDetails.png" width="50%" />
 
 To enter a blend tree, double-click on the blend tree. To exit a blend tree, select the "Base Layer" on the top of the main animator window. There are multiple blending functions, which are described in the Unity documentation (https://docs.unity3d.com/Manual/class-BlendTree.html). Here, we will only discuss linear one-dimensional blending. The blend tree was set up to play the front-waving animation at a blending factor of 0, the right-waving at a blending factor of -1 and the left-waving at a blending factor of 1. The blending factor (blend wave) should not be set to values larger than 1 or smaller than -1. Values between 0 and 1 will result in a simple linear blending of the poses of the front-waving and left-waving animations for every frame. In order to set the blending thresholds to specific values, the "Automate thresholds" option must be disabled. Inside the blend tree, there are options to reverse and speed up the animation, as well as mirroring the animation from left-to-right and vice versa. The blending factor will not accommodate for time on its own. If the goal is to simulate acceleration (e.g. transitioning from walking to running), please ensure, that the blending factor is changed smoothly. 
 
@@ -50,7 +50,7 @@ To enter a blend tree, double-click on the blend tree. To exit a blend tree, sel
 
 To be able to use the animation controller, please ensure that the avatar has an animator component and that the correct animation controller is assigned to the component. Ensure, that the animations are played by selecting "Always Animate" as the culling mode. If "Cull Completely" or "Cull Update Transforms" is selected, the animation might not play if the character is not within the view-frustrum of the game camera. After pressing play, the default animation (in this case "idle") should be displayed on the avatar. In order to transition to other states, a script is required. 
 
-![Animator Component](IntroUnity/AnimatorComponent.png)
+<img alt="Animator Component" src="IntroUnity/AnimatorComponent.png" width="50%" />
 
 ### Creating an example script to test waving
 It is recommended, to test animators and their functionality within a single unity instance, before attempting the first integration into the MOSIM Framework, if possible. For this purpose, we created a new MonoBehavior-Script ("Wave"). The Wave class requires two attributes, a reference to the animator component and a placeholder-transform to symbolize the wave-target. This dummy wave-target will be replaced in the final MMU by the target provided by the AssignInstruction method. 
