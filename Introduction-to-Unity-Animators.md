@@ -48,8 +48,77 @@ To enter a blend tree, double-click on the blend tree. To exit a blend tree, sel
 
 ![Blend Tree](IntroUnity/BlendTree.png)
 
-### Creating an example script to test waving
+To be able to use the animation controller, please ensure that the avatar has an animator component and that the correct animation controller is assigned to the component. Ensure, that the animations are played by selecting "Always Animate" as the culling mode. If "Cull Completely" or "Cull Update Transforms" is selected, the animation might not play if the character is not within the view-frustrum of the game camera. After pressing play, the default animation (in this case "idle") should be displayed on the avatar. In order to transition to other states, a script is required. 
 
-* create a new monobehavior
-* get goal direction in local coordinates
-* set blending weight based on normalized goal direction
+![Animator Component](IntroUnity/AnimatorComponent.png)
+
+### Creating an example script to test waving
+It is recommended, to test animators and their functionality within a single unity instance, before attempting the first integration into the MOSIM Framework, if possible. For this purpose, we created a new MonoBehavior-Script ("Wave"). The Wave class requires two attributes, a reference to the animator component and a placeholder-transform to symbolize the wave-target. This dummy wave-target will be replaced in the final MMU by the target provided by the AssignInstruction method. 
+
+```cs
+
+    private Animator anim;
+
+    [SerializeField]
+    private Transform goalObject;
+
+    // Start is called before the first frame update
+    void Start()
+    {
+        anim = this.GetComponent<Animator>();
+    }
+```
+
+In the update method, we want to trigger the wave animation, whenever the user clicks the mouse button. In the final MMU, this code will be placed in the AssignInstruction method to start the animation. 
+In this example, we assume that the MMU will be provided with a goal constraint to wave at. First, we compute the direction to the goal depending on our current transform orientation. After projecting the resulting vector on the ground, we can compute the signed angle relative to our forward-facing direction. By rescaling and clamping to the range of [1-,1], a suitable blending factor is created and assigned. 
+
+Parameters defined in the animation controller can be set of the animator instance with "SetFloat", "SetBool", "SetInt", and "SetTrigger. The parameter name is provided as a string. Additionally, the Set-functions provide overloads to dampen and smooth the transition over time, e.g. to enable smooth transitions in cases of acceleration (e.g. transitioning from walking to running). 
+
+```cs
+    void Update()
+    {
+        if (Input.GetButtonDown("Fire1"))
+        {
+            var dir = this.transform.TransformDirection(goalObject.position - this.transform.position).normalized;
+
+            dir = Vector3.ProjectOnPlane(dir, Vector3.up).normalized;
+            float blendingFactor = Mathf.Clamp(Vector2.SignedAngle(new Vector2(0, 1), new Vector2(dir.x, dir.z)) / 90, -1, 1);
+
+            anim.SetFloat("WaveBlend", blendingFactor);
+            anim.SetTrigger("Wave");
+        }
+```
+
+For the MMU, it will be important to know when the MMU is finished playing, to be able to determine the right moment to return an end-event. One example of detecting this moment is by querying the current animator state. In case, the "Has Exit Time" toggle was set, the animator state will only change, once the transition blending is completed. 
+
+```cs
+        if (anim.GetCurrentAnimatorStateInfo(0).IsName("Idle"))
+        {
+            Debug.Log("Idle");
+        }
+        else if (anim.GetCurrentAnimatorStateInfo(0).IsName("Waving"))
+        {
+            Debug.Log("Waving");
+        }
+
+``` 
+
+In order to run the script, add it as a component to the avatar. In addition, the script requires a dummy object. For this purpose, we create, scaled and positioned a sphere in the scene to function as a dummy target object. Once the game is started, the avatar should wave in the direction of the dummy goal when the left mouse button is pressed. 
+
+### Animation Layers
+Animation layers can be utilized to blend different animations, e.g. for different body parts. In this case, this functionality is not utilized. For more information on the animation layers, please consider the Unity documentation on [animation layers](https://docs.unity3d.com/Manual/AnimationLayers.html). 
+
+### Final Remarks
+When used as a MMU, several options have to be considered. In some cases, it might make sense to combine multiple actions within a single animation controller and expose it to MOSIM framework as a complex MMU. For example, the individual waving animations could have been exposed to the MOSIM framework and a separate custom co-simulator could have combined the animations with linear blending. However, this would have not added any value, hence the animations have been combined within Unity to create a more useful MMU. 
+
+In other cases, more fine-grained MMUs to be re-used in different contexts and combined in the co-simulator is more useful. For example, instead of using a locomotion controller to get to the target, a constraint can be imposed to ensure, that the avatar is within a certain distance to the goal. Instead of simulating the arm movement to reach to an object, only the finger animation to grasp the object can be animated. 
+
+The "idle" or "default state" in particular can be used in a different way for MOSIM MMUs. In the example above, the Idle animation is redundant, as the MOSIM Idle would have been used to simulate idle behavior within the framework. Hence, the actual animation that is presented is irrelevant and for a MMU, there should be no linear transition between the idle and the waving state. However, the combination of Idle and Waving states allows for an easier control to start and end the animation, as well as the MMU. 
+
+Another specific case denotes partial simulation and blending to and from animations within the MOSIM framework. As the pose and underlying animation, the target avatar displays whenever the Wave-MMU is invoked is unknown during development time, it is not possible to use the Unity animation system to enable smooth transitions. At the moment, the co-simulation and transition model considers a hierarchical execution and blending scheme. Hence, the MMU should consider incoming poses and enable a smooth integration. 
+
+How to properly integrate the animation to the MOSIM framework, how to enable a smooth transition and how to send partial information, will be discussed in the documentation on [MMUs in Unity](./MMUs-in-Unity)
+
+
+## Additional Ressources
+Unity animators are well documented. We do recommend the [Unity documentation on animation](https://docs.unity3d.com/Manual/AnimationSection.html). In addition, there are multiple youtube channels providing excellent tutorials and examples on animation, for example [Brackeys](https://www.youtube.com/channel/UCYbK_tjZ2OrIZFBvU6CCMiA) and [iHeartGameDev](https://www.youtube.com/channel/UC9uqO0ei_zOHotEWfEj72mw). 
