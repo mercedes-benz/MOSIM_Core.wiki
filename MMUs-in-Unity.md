@@ -180,6 +180,132 @@ Inside the MMUGenerator dialogue, we can now export the MMU. Please remember, to
 The generated MMU can now be unzipped and the containing folder can be copied to the Framework. Please make sure, that only the containing folder is copied to the frameworks MMU folder, such that the descriptions.json is on the first level (Environment/MMUs/WaveMMU/description.json). 
 
 ### Sending Partial Motion Information
+
+In many cases, only part of the body will be simulated. In our case, only the left arm is relevant. The rest of the body, can be controlled by other MMUs. Due to the hierarchical execution of the MMUs, we do not want to override the rest of the animation. Hence, we can let the Locomotion MMU generate walking, and purely simulate the arm movement, by only transferring part of the animation to the MOSIM framework. I propose the following extensions to MAvatarPostureValues, to copy and transfer partial joint information. This is currently not yet integrated to the core framework, hence it has to be defined in the MMU directly. You can simply copy the following code after your MMU class. 
+
+```cs
+public static class TransformExtensionsWaveMMU
+{
+
+    public static MAvatarPostureValues MakePartial(this MAvatarPostureValues vals, List<MJointType> PartialJointList)
+    {
+        List<MJoint> defaultList = ISDescription.GetDefaultJointList();
+        MAvatarPostureValues ret = new MAvatarPostureValues(vals.AvatarID, new List<double>());
+        ret.PartialJointList = PartialJointList;
+        int id = 0;
+        foreach (MJoint joint in defaultList)
+        {
+            if (PartialJointList.Contains(joint.Type))
+            {
+                foreach (var x in joint.Channels)
+                {
+                    ret.PostureData.Add(vals.PostureData[id]);
+                    id++;
+                }
+            }
+            else
+            {
+                id += joint.Channels.Count;
+            }
+        }
+
+        return ret;
+    }
+
+    public static MAvatarPostureValues OverwriteWithPartial(this MAvatarPostureValues vals, MAvatarPostureValues other)
+    {
+        List<MJoint> defaultList = ISDescription.GetDefaultJointList();
+        MAvatarPostureValues ret = new MAvatarPostureValues(vals.AvatarID, new List<double>());
+
+        int id = 0;
+        int idPartial = 0;
+        foreach (MJoint joint in defaultList)
+        {
+            if (other.PartialJointList.Contains(joint.Type))
+            {
+                foreach (var x in joint.Channels)
+                {
+                    ret.PostureData.Add(other.PostureData[idPartial]);
+                    id++;
+                    idPartial++;
+                }
+            }
+            else
+            {
+                foreach (var x in joint.Channels)
+                {
+                    ret.PostureData.Add(vals.PostureData[id]);
+                    id++;
+                }
+            }
+        }
+
+        return ret;
+
+    }
+
+    public static string[] GetChildNameList(this Transform t)
+    {
+        string[] acc = new string[] { t.name };
+        for (int c = 0; c < t.childCount; c++)
+        {
+            string[] addAcc = t.GetChild(c).GetChildNameList();
+            acc = acc.Concat(addAcc).ToArray();
+        }
+        return acc;
+    }
+
+}
+```
+
+Using this code, the transfer of partial data becomes comparably easy. We have to provide a list of joint types, e.g.
+
+```cs
+private List<MJointType> partialList = new List<MJointType>() { MJointType.S1L5Joint, MJointType.T12L1Joint, MJointType.T1T2Joint, MJointType.C4C5Joint, MJointType.HeadJoint, MJointType.HeadTip, MJointType.RightShoulder, MJointType.RightElbow, MJointType.RightWrist };
+```
+
+and can utilize this joint list to partialize a pose with the following script before setting the resulting posture:
+```cs 
+// Make Partial
+simVals = result.Posture.OverwriteWithPartial(simVals.MakePartial(this.partialList));
+```
+
 ### Blending Motions with the Blending Service
+In many cases, we want to ensure a smooth transition from and to our animation. A simple tool for smooth transitions is linear blending. Assuming, there is an underlying animation still running (e.g. idle), we can utilize the blending service to perform the blending operation. For this purpose, the blending service should be set up in the `Initialize` method:
+
+```cs
+// Setup Blending Service
+blending_service = this.ServiceAccess.PostureBlendingService;
+blending_service.Setup(avatarDescription, new Dictionary<string, string>());
+```
+
+Using suitable blending times, e.g. 
+
+```cs
+private float start_percentage = 0.15f;
+private float end_percentage = 0.15f;
+```
+
+we can perform the blending operation at the start and the end of our animation cycle inside the Do-Step method. 
+
+```cs
+var simTime = this.animator.GetCurrentAnimatorStateInfo(0).normalizedTime % 1.0f;
+if (simTime < this.start_percentage)
+{
+   var blend_weight = simTime / this.start_percentage;
+   result.Posture = this.blending_service.Blend(result.Posture, simVals, blend_weight, new Dictionary<MJointType, double>(), new Dictionary<string, string>());
+}
+else if (simTime > 1 - this.end_percentage)
+{
+   var blend_weight = 1 - (1 - simTime) / this.end_percentage;
+   result.Posture = this.blending_service.Blend(simVals, result.Posture, blend_weight, new Dictionary<MJointType, double>(), new Dictionary<string, string>());
+}
+else
+{
+   result.Posture = simVals;
+}
+```
+Scaling the blending factor with a better ease function, e.g. using a sine function, an even smoother transition can be achieved. 
+
 
 
