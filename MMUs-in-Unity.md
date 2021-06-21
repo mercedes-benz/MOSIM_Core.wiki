@@ -44,7 +44,7 @@ For the Waving MMU, we created a new MMU called "WaveMMU", without providing a m
 
 At the start, we opened the WaveMMU script in visual studio, added a class member for the animator and assigned the component in the `Awake` method. In addition, we disabled the animator to allow manual animation and set the culling mode to "AlwaysAnimate". 
 
-´´´cs
+```cs
 
 protected override void Awake()
 {
@@ -61,11 +61,11 @@ protected override void Awake()
    base.Awake();
 }
 
-´´´
+```
 
 Inside the `AssignInstruction` method, the goal should be assigned. We assume, that the MMU will receive a "TargetID" property that is either pointing to a constraint or a scene object. If there is a constraint with this id provided, it will be utilized. 
 
-´´´cs
+```cs
 
 // placeholder for the target position
 Vector3 target_position = new Vector3(0,0,0);
