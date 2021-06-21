@@ -60,6 +60,7 @@ protected override void Awake()
 
    base.Awake();
 }
+
 ´´´
 
 Inside the `AssignInstruction` method, the goal should be assigned. We assume, that the MMU will receive a "TargetID" property that is either pointing to a constraint or a scene object. If there is a constraint with this id provided, it will be utilized. 
@@ -94,6 +95,7 @@ foreach (MConstraint c in instruction.Constraints)
       break;
    }
 }
+
 ```
 If there is no constraint provided, we search for a scene object via the scene access. If there is no object exists with the defined constraint, we return a bad return value and a debug message. 
 
@@ -112,6 +114,7 @@ if (!wasConstraint)
    }
    target_position = mobj.Transform.Position.ToVector3();
 }
+
 ```
 
 Still inside the `AssignInstruction method, we want to prepare the animator to start playing the animation in the next DoStep call. As the MMU itself is running in a separate thread, all Unity related code has to be executed on the main thread. In order to facilitate this parallelism, the base mmu class provides an `ExecuteOnMainThread` method, which can be provided some additional code. For this example, we first assign the current animation state and compute the blending weight as described in the [last chapter](https://github.com/Daimler/MOSIM_Core/wiki/Introduction-to-Unity-Animators). In addition, we update the animator by a very small section, to initialize the animation and force the current animation state to not be in "Idle". 
@@ -155,6 +158,7 @@ this.ExecuteOnMainThread(() =>
    MAvatarPostureValues simVals = this.GetRetargetedPosture();
    result.Posture = simVals;
 });
+
 ```
 
 With this change, we have prepared the animation code. Inside the Unity editor, we want to ensure, that the "waving" animation controller is assigned to the animation component of the scene avatar and that the WaveMMU component is already set up. In addition, we can use the "MMUAdapter" component to debug our MMU directly within the MMU Generator. After the MMUAdapter is added and set up, we can run the "MMU Generator" project and it should connect to the launcher (provided, it is started). In addition, we now should set up a target-engine project to call the wave mmu. For this purpose, we do recommend using the [Demo Project](https://github.com/Daimler/MOSIM_Demos) and more specifically, the [Single MMUs Scene](https://github.com/Daimler/MOSIM_Demos/tree/master/Unity/Assets/MMI/Scenes/SingleMMUs). Inside the scene script behavior, we can change one of the buttons to call our wave with the following code. It assumes, that there is a scene object setup with a MMISceneObject component attached, which is called "WaveObject". You can, however, utilize any MMISceneObject within the scene for this purpose. Alternatively, a MGeometryConstraint could have been generated with a hard-coded world position. 
@@ -171,6 +175,7 @@ MInstruction waveObject = new MInstruction(MInstructionFactory.GenerateID(), "wa
 this.CoSimulator.Abort();
 this.CoSimulator.AssignInstruction(idleInstruction, new MSimulationState() { Initial = this.avatar.GetPosture(), Current = this.avatar.GetPosture() });
 this.CoSimulator.AssignInstruction(waveObject, new MSimulationState() { Initial = this.avatar.GetPosture(), Current = this.avatar.GetPosture() });
+
 ```
 
 Now we can start the target engine scene and upon clicking the respective button, the target avatar will perform the wave action and wave towards the "WaveObject". 
@@ -261,6 +266,7 @@ public static class TransformExtensionsWaveMMU
     }
 
 }
+
 ```
 
 Using this code, the transfer of partial data becomes comparably easy. We have to provide a list of joint types, e.g.
@@ -268,6 +274,7 @@ Using this code, the transfer of partial data becomes comparably easy. We have t
 ```cs
 
 private List<MJointType> partialList = new List<MJointType>() { MJointType.S1L5Joint, MJointType.T12L1Joint, MJointType.T1T2Joint, MJointType.C4C5Joint, MJointType.HeadJoint, MJointType.HeadTip, MJointType.RightShoulder, MJointType.RightElbow, MJointType.RightWrist };
+
 ```
 
 and can utilize this joint list to partialize a pose with the following script before setting the resulting posture:
@@ -275,6 +282,7 @@ and can utilize this joint list to partialize a pose with the following script b
 
 // Make Partial
 simVals = result.Posture.OverwriteWithPartial(simVals.MakePartial(this.partialList));
+
 ```
 
 ### Blending Motions with the Blending Service
@@ -285,6 +293,7 @@ In many cases, we want to ensure a smooth transition from and to our animation. 
 // Setup Blending Service
 blending_service = this.ServiceAccess.PostureBlendingService;
 blending_service.Setup(avatarDescription, new Dictionary<string, string>());
+
 ```
 
 Using suitable blending times, e.g. 
@@ -293,6 +302,7 @@ Using suitable blending times, e.g.
 
 private float start_percentage = 0.15f;
 private float end_percentage = 0.15f;
+
 ```
 
 we can perform the blending operation at the start and the end of our animation cycle inside the Do-Step method. 
@@ -314,6 +324,7 @@ else
 {
    result.Posture = simVals;
 }
+
 ```
 Scaling the blending factor with a better ease function, e.g. using a sine function, an even smoother transition can be achieved. 
 
