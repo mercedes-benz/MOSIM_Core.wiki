@@ -40,7 +40,7 @@ Please remember, that creating a new MMU can remove the old status, hence back u
 
 For the Waving MMU, we created a new MMU called "WaveMMU", without providing a motion capture recording. As a result, a new folder named WaveMMU was created in the asset library, containing a WaveMMU-prefab and a WaveMMU-script. The script is not usable at the start, e.g. because the AssignInstruction method throws an error by default. In addition, the default avatar in the scene should contain a component for this WaveMMU-script and an animator component. For the description on how the animations and the animator are created, please check [the previous section](https://github.com/Daimler/MOSIM_Core/wiki/Introduction-to-Unity-Animators) of our documentation. 
 
-![Creation Process Start](UnityMMUs/CreationProcess.png)
+<img alt="Creation Process Start" src="UnityMMUs/CreationProcess.png" width="50%" />
 
 At the start, we opened the WaveMMU script in visual studio, added a class member for the animator and assigned the component in the `Awake` method. In addition, we disabled the animator to allow manual animation and set the culling mode to "AlwaysAnimate". 
 
@@ -182,7 +182,7 @@ Now we can start the target engine scene and upon clicking the respective button
 
 In order to export the MMU, we have to ensure, that the prefab-asset (WaveMMU.prefab) has the animator component assigned. To do that, open the prefab by double-clicking it, and assign the waving animator controller. Afterwards, press the left arrow on the top left of the hierarchy to return to the main scene. 
 
-![Wave MMU Prefab Setup](UnityMMUs/WaveMMUPrefab.png)
+<img alt="Wave MMU Prefab Setup" src="UnityMMUs/WaveMMUPrefab.png" width="50%" />
 
 Inside the MMUGenerator dialogue, we can now export the MMU. Please remember, to copy the UnityEngine.dll to Assets/MMUGenerator/Dependencies/UnityEngine.dllx. Your UnityEngine.dll is most likely located within your Unity installation folder (e.g. `C:\Program Files\Unity\Hub\Editor\2018.4.1f1\Editor\Data\Managed\UnityEngine.dll`). We are not allowed to push Unity libraries to Github. 
 
