@@ -45,6 +45,7 @@ For the Waving MMU, we created a new MMU called "WaveMMU", without providing a m
 At the start, we opened the WaveMMU script in visual studio, added a class member for the animator and assigned the component in the `Awake` method. In addition, we disabled the animator to allow manual animation and set the culling mode to "AlwaysAnimate". 
 
 ´´´cs
+
 protected override void Awake()
 {
    ...
@@ -64,6 +65,7 @@ protected override void Awake()
 Inside the `AssignInstruction` method, the goal should be assigned. We assume, that the MMU will receive a "TargetID" property that is either pointing to a constraint or a scene object. If there is a constraint with this id provided, it will be utilized. 
 
 ´´´cs
+
 // placeholder for the target position
 Vector3 target_position = new Vector3(0,0,0);
 bool wasConstraint = false;
@@ -96,6 +98,7 @@ foreach (MConstraint c in instruction.Constraints)
 If there is no constraint provided, we search for a scene object via the scene access. If there is no object exists with the defined constraint, we return a bad return value and a debug message. 
 
 ```cs
+
 // If no constraint, check if there is a suitable scene object
 if (!wasConstraint)
 {
@@ -157,6 +160,7 @@ this.ExecuteOnMainThread(() =>
 With this change, we have prepared the animation code. Inside the Unity editor, we want to ensure, that the "waving" animation controller is assigned to the animation component of the scene avatar and that the WaveMMU component is already set up. In addition, we can use the "MMUAdapter" component to debug our MMU directly within the MMU Generator. After the MMUAdapter is added and set up, we can run the "MMU Generator" project and it should connect to the launcher (provided, it is started). In addition, we now should set up a target-engine project to call the wave mmu. For this purpose, we do recommend using the [Demo Project](https://github.com/Daimler/MOSIM_Demos) and more specifically, the [Single MMUs Scene](https://github.com/Daimler/MOSIM_Demos/tree/master/Unity/Assets/MMI/Scenes/SingleMMUs). Inside the scene script behavior, we can change one of the buttons to call our wave with the following code. It assumes, that there is a scene object setup with a MMISceneObject component attached, which is called "WaveObject". You can, however, utilize any MMISceneObject within the scene for this purpose. Alternatively, a MGeometryConstraint could have been generated with a hard-coded world position. 
 
 ```cs
+
 MInstruction idleInstruction = new MInstruction(MInstructionFactory.GenerateID(), "Idle", "Pose/Idle");
 
 MInstruction waveObject = new MInstruction(MInstructionFactory.GenerateID(), "wave to", "Pose/Wave")
@@ -184,6 +188,7 @@ The generated MMU can now be unzipped and the containing folder can be copied to
 In many cases, only part of the body will be simulated. In our case, only the left arm is relevant. The rest of the body, can be controlled by other MMUs. Due to the hierarchical execution of the MMUs, we do not want to override the rest of the animation. Hence, we can let the Locomotion MMU generate walking, and purely simulate the arm movement, by only transferring part of the animation to the MOSIM framework. I propose the following extensions to MAvatarPostureValues, to copy and transfer partial joint information. This is currently not yet integrated to the core framework, hence it has to be defined in the MMU directly. You can simply copy the following code after your MMU class. 
 
 ```cs
+
 public static class TransformExtensionsWaveMMU
 {
 
@@ -261,11 +266,13 @@ public static class TransformExtensionsWaveMMU
 Using this code, the transfer of partial data becomes comparably easy. We have to provide a list of joint types, e.g.
 
 ```cs
+
 private List<MJointType> partialList = new List<MJointType>() { MJointType.S1L5Joint, MJointType.T12L1Joint, MJointType.T1T2Joint, MJointType.C4C5Joint, MJointType.HeadJoint, MJointType.HeadTip, MJointType.RightShoulder, MJointType.RightElbow, MJointType.RightWrist };
 ```
 
 and can utilize this joint list to partialize a pose with the following script before setting the resulting posture:
 ```cs 
+
 // Make Partial
 simVals = result.Posture.OverwriteWithPartial(simVals.MakePartial(this.partialList));
 ```
@@ -274,6 +281,7 @@ simVals = result.Posture.OverwriteWithPartial(simVals.MakePartial(this.partialLi
 In many cases, we want to ensure a smooth transition from and to our animation. A simple tool for smooth transitions is linear blending. Assuming, there is an underlying animation still running (e.g. idle), we can utilize the blending service to perform the blending operation. For this purpose, the blending service should be set up in the `Initialize` method:
 
 ```cs
+
 // Setup Blending Service
 blending_service = this.ServiceAccess.PostureBlendingService;
 blending_service.Setup(avatarDescription, new Dictionary<string, string>());
@@ -282,6 +290,7 @@ blending_service.Setup(avatarDescription, new Dictionary<string, string>());
 Using suitable blending times, e.g. 
 
 ```cs
+
 private float start_percentage = 0.15f;
 private float end_percentage = 0.15f;
 ```
@@ -289,6 +298,7 @@ private float end_percentage = 0.15f;
 we can perform the blending operation at the start and the end of our animation cycle inside the Do-Step method. 
 
 ```cs
+
 var simTime = this.animator.GetCurrentAnimatorStateInfo(0).normalizedTime % 1.0f;
 if (simTime < this.start_percentage)
 {
