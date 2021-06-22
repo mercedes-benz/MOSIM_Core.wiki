@@ -7,13 +7,13 @@ The following MMU functions must be implemented. The MMU Interface is defined in
 ### Initialize
 _Parameters_: `MAvatarDescription avatarDescription; Map<string, string> properties`
 
-_Returns_: MBoolResponse
+_Returns_: `MBoolResponse`
 
 This function gets called when the target engine is started and initializes a new target avatar. The target avatar is described with the `avatarDescription`. In this function, the MMU can initialize the avatar, adjust the environment based on the target scene and prepare everything for the MMU execution. If there is an error during initialization, the MMU can return a negative response, which will prevent the co-simulator to load. 
 ### AssignInstructions
 _Parameters_: `MInstruction motionInstruction; MSimulationState simulationState`
 
-_Returns_: MBoolResponse
+_Returns_: `MBoolResponse`
 
 In this function, an instruction is assigned. The instruction should contain all required information for the MMU to be executed. In case of IDs, please consider using IDs that are referring to Constraints rather than to scene objects. 
 The `simulationState` describes the current state of the simulation, containing the current avatar pose and its constraints. 
