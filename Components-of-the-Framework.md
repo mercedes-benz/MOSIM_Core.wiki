@@ -4,6 +4,15 @@ The proposed framework comprises several components interconnected by a platform
 
 ![image](uploads/27e68f11c9288f10bd3e7803775c158d/image.png)
 
+The target engine (e.g. a Unity Project) is executing the simulation and visualizes the result. It connects to the MOSIM Framework over the thrift (TCP/IP) framework to the central registry in the MOSIM Launcher, which is running in a separate program. The services usually are individual executable software components, which connect and register at the central registry and can be called by either the target engine, other services or MMUs. Adapters are individual software components, connecting to the central registry. They load MMUs from the hard-drive and provide a communication layer to the rest of the framework. Hence, MMUs itself do not have to deal with the network connection and scene buffering. These features are provided by the adapters to all loaded MMUs. The CoSimulator can be either directly integrated into the target engine (by default) or run as a standalone software (e.g. in case of Unreal Engine). It organizes, schedules and merges the execution of different MMUs. 
+
+We have three phases of the MOSIM Framework execution. 
+1. Connection
+2. Initialization
+3. Execution
+
+During Connection, all components start and connect to the central registry. This step should be performed before starting the target engine. Once the target engine starts, it connects to the framework, loads all components and initializes the adapters and CoSimulator based on the specific avatar-description of the avatar to be simulated and the scene environment. After all components have been initialized, the target engine can start the simulation. It can execution motion behaviors that are either manually defined or derived by the high-level task list and behavior execution engine. In order to execute MMUs, instructions are assigned to the co-simulator, which in turn evaluates the prerequisites of MMUs, schedules the MMUs and assigns the instructions to the MMUs. At each frame, the target engine calls the `DoStep` method of the CoSimulator to query a new frame for a given elapsed time. The CoSimulator in turn evaluates all MMUs, which will simulate partial motion data based on their instruction. The returned motion is then returned to and displayed in the target engine.
+
 ## Components
 ### Target Engine
 The term **Target Engine** is used to describe the central clock and entity containing the scene-graph. It is the end-point using the MOSIM Framework to simulate a specific digital human model (target avatar) and is responsible for visualizing the scene and human model. It provides functionality in a communication layer to access the scene-graph and processes changes to the scene-graph triggered by the MOSIM Framework. 
