@@ -16,8 +16,8 @@
      * [Introduction to Unity Animators](https://github.com/Daimler/MOSIM_Core/wiki/Introduction-to-Unity-Animators)
      * [MMU Generator](https://github.com/Daimler/MOSIM_Tools/wiki/MMU-Generator)
      * [MMUs in Unity](https://github.com/Daimler/MOSIM_Core/wiki/MMUs-in-Unity)
-     * MMUs in Python
-     * MMUs in C#
+     * [MMUs in Python](https://github.com/Daimler/MOSIM_Core/wiki/MMUs-in-Python)
+     * [MMUs in C#](https://github.com/Daimler/MOSIM_Core/wiki/MMUs-in-C%23)
   * Target Engine Integration 
     * [Integration in Unity](https://github.com/Daimler/mosim_core/wiki/IntegratingFramework)
     * Integration in UE4
