@@ -31,3 +31,17 @@ The [language support](https://github.com/Daimler/MOSIM_Core/tree/master/Framewo
 
 Currently, only the Unity-Engine support in [`Framework/EngineSupport/Unity`](https://github.com/Daimler/MOSIM_Core/tree/master/Framework/EngineSupport/Unity) is published and stable. It contains the [Unity adapter project](https://github.com/Daimler/MOSIM_Core/tree/master/Framework/EngineSupport/Unity/MMIAdapterUnity). In addition, it contains the [MMIUnity project](https://github.com/Daimler/MOSIM_Core/tree/master/Framework/EngineSupport/Unity/MMIUnity) containing different classes and methods for easier use of the MOSIM Framework within Unity. The [MMIUnity.TargetEngine](https://github.com/Daimler/MOSIM_Core/tree/master/Framework/EngineSupport/Unity/MMIUnity.TargetEngine) projects contain specific components, which are most commonly required in a target project which utilizes the MOSIM framework to execute a simulation. It contains a separate project for editor-related components. The Engine support generates the `MMIUnity.dll`, `MMIUnity.TargetEngine.dll` and the `MMIUnity.TargetEngine.Editor.dll` respectively. 
 
+The Engine Support repositories utilize the MMICSharp and MMIStandard projects from the C# language support. In order to avoid multiple versions of the same code, the Visual Studio projects are set up to link to the respective source code. 
+
+## CoSimulation
+
+The [CoSimulation project](https://github.com/Daimler/MOSIM_Core/tree/master/CoSimulation) contains the main CoSimulatior code (MMICoSimulation), as well as a project for a stand-alone CoSimulator (CoSimulationStandalone) and a CoSimulation-MMU (CoSimulation MMU). It utilizes the MMICSharp and MMIStandard projects from the C# language support. In order to avoid multiple versions of the same code, the Visual Studio projects are set up to link to the respective source code. 
+
+## Launcher
+
+The [Launcher project](https://github.com/Daimler/MOSIM_Core/tree/master/Launcher) contains code for the Launcher and central registry. It utilizes the MMICSharp and MMIStandard projects from the C# language support. In order to avoid multiple versions of the same code, the Visual Studio projects are set up to link to the respective source code. It is separated into several internal projects, in order to enable the Launcher to run with a graphical user interface in Windows and from console in Windows and Linux. 
+
+## Basic MMUs
+
+We provide the source code of several simple but effective MMUs in the open-source release. In [`BasicMMUs/CS-MMUs/CS`](https://github.com/Daimler/MOSIM_Core/tree/master/BasicMMus/CS-MMUs/CS) several MMUs built with C# are provided. Each of the MMUs is in its own folder and all are gathered in the Visual Studio project. In addition, the C#-MMUs utilizes the MMICSharp and MMIStandard projects from the C# language support and the MMIUnity dependencies from the Unity engine support. In order to avoid multiple versions of the same code, the Visual Studio projects are set up to link to the respective source code. 
+
