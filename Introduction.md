@@ -27,4 +27,4 @@ The MOSIM Framework aims to separate motion simulation, task description, and be
 
 As these frameworks are implemented in various programming languages, remote procedure calls with the [Apache Thrift](https://thrift.apache.org/) software are used to communicate between components. 
 
-A complete description of the technical architecture and its components can be found in the next page: 
+A complete description of the technical architecture and its components can be found in the [next page](https://github.com/Daimler/MOSIM_Core/wiki/Components-of-the-Framework).
