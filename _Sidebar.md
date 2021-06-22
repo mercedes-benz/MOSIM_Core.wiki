@@ -3,6 +3,7 @@
 ## Introduction
   * [What is the MOSIM Framework?](./Introduction)
   * [Components of the Framework](./Components-of-the-Framework)
+  * [Repository Structure](https://github.com/Daimler/MOSIM_Core/wiki/Repository-Structure)
   * [RPCs with Apache Thrift](./RPCs-with-Apache-Thrift)
 
 ## Documentation 
