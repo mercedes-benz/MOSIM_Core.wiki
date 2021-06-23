@@ -21,6 +21,6 @@ The following is an example of how motion capture with Xsens MVN Analyzer works 
 
 4. For further processing of the motion data, it is necessary to export the motion data in a common data format like FBX.  When exporting to MVN, the "Export Selection" option can be used to cut out the required sequence of the recording. To do this, the required frames must be selected at the bottom of the timeline. To help, markers can be set at the beginning and end of the sequence (see Fig. 4).
 
-![image](uploads/ScreenshotMoCap/4.png)
+![image](uploads/ScreenshotMoCap/5.png)
 
 Note that MVN exports the FBX files in ASCII format. If further post-processing or editing of the motion data with free software such as Blender is required, the FBX file must be converted to a binary data format. Free programs such as [Autodesk FBX Converter](https://www.autodesk.com/developer-network/platform-technologies/fbx-converter-archives) are useful tools for this.
