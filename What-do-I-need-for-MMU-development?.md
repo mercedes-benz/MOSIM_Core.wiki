@@ -6,7 +6,7 @@ If you want to develop MMUs, you need to prepare your system with a few tools an
 
 If you get started with the MOSIM Framework, we do recommend starting with the Unity Demo repository. Here, we provide several example scenes, e.g. the [SingleMMUs Scene](https://github.com/Daimler/MOSIM_Demos/tree/master/Unity/Assets/MMI/Scenes/SingleMMUs) located in `Assets/MMI/Scenes/SingleMMUs`, which is perfectly suited for MMU development and testing. 
 
-In order to invoke an MMU, a `MInstruction` must be created inside the target engine and sent to the co-simulator. The co-simulator will activate and interact with the MMU depending on the instructions. For example, we can create an instruction to wave at a goal object with the following code inside of a [Avatar Behavior Component](https://github.com/Daimler/MOSIM_Demos/blob/master/Unity/Assets/MMI/Scenes/SingleMMUs/TestSingleMMU.cs):
+In order to invoke an MMU, a `MInstruction` must be created inside the target engine and sent to the co-simulator. The co-simulator will activate and interact with the MMU depending on the instructions. For example, we can create an instruction to wave at a goal object with the following code inside of a [Avatar Behavior Component](https://github.com/Daimler/MOSIM_Demos/blob/master/Unity/Assets/MMI/Scenes/SingleMMUs/TestSingleMMU.cs). 
 
 ```cs
 
@@ -23,6 +23,8 @@ this.CoSimulator.AssignInstruction(waveObject, new MSimulationState() { Initial 
 
 
 ```
+
+For more information on how to use the MMI framework inside a Unity target engine, please consider reading the documentation on [Integrating the MOSIM Framework to Unity](https://github.com/Daimler/mosim_core/wiki/IntegratingFramework). 
 
 ## MMU Development in Unity
 
