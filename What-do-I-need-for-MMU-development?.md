@@ -32,14 +32,10 @@ In order to create more complex MMUs, you can use the Unity Animation Controller
 
 Unity MMUs with a working animator have to be integrated to the MOSIM Framework. For more information about the integration, please check our documentation on [MMUs in Unity](https://github.com/Daimler/MOSIM_Core/wiki/MMUs-in-Unity). 
 
-### MMU Development Tools: Unity
-- A Unity Project (Unity 2018.4.1.f)
-- MMU Generator
-- Visual Studio
 
-### MMU Development Tools: C#
+## MMU Development in native C#
 - MMICSharp.dll, MMIStandard.dll, MMIAdapter.dll
 - Visual Studio
 
-### MMU Development Tools: Python
+## MMU Development in native Python
 - Python environment with MMIStandard and MMIPython installed
