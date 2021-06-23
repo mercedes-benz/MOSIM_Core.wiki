@@ -9,7 +9,7 @@ The following is an example of how motion capture with Xsens MVN Analyzer works 
 
 1. First, the Xsens system must be connected to the computer and recognized in MVN. In addition, the dimensions of the body on which the motion capture system will be applied must be entered or loaded from an existing file (see Fig. 1).
 
-![image](uploads/Screenshot MoCap/1.png)
+![image](uploads/ScreenshotMoCap/1.png)
 
 2. Now you can see in the program that the motion is transferred from the motion capture system to the digital human model, but the body is not displayed correctly (see Fig. 2). For this, a calibration process must be started. By pressing the "Start" button in the calibration window on the left side, the calibration can be started, by following the instructions on the screen (see Fig. 3). The calibration data is automatically processed and evaluated. If the calibration is successful, the actual recording can be started. 
 
