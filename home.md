@@ -12,7 +12,7 @@ The MOSIM Framework is an open modular framework for efficient and interactive s
 Besides the infrastructure of the core framework, the repository comprises an implementation of the so-called co-simulation as well as basic MMUs.
 
 The MOSIM Framework is provided in four other repositories: The [MOSIM Services](https://github.com/Daimler/mosim_services) contains the implementation of various services, assisting in MMU and Co-Simulator development. The [MOSIM Tools](https://github.com/Daimler/mosim_tools) contains helpful tools, e.g. for MMUGenerator for animation based Unity MMUs. 
-<!--The [MOSIM Demos](https://github.com/Daimler/unitydemo) repository contains integrations to Unity 3D and Unreal Engine containing simple demonstration scenes. -->
+The [MOSIM Demos](https://github.com/Daimler/unitydemo) repository contains integrations to Unity 3D containing simple demonstration scenes.
 The [MOSIM (meta)](https://github.com/Daimler/mosim) repository is a meta repository, grouping all of the repositories together, providing a deploy functionality and central cloning opportunity.
 
 ## Documentation
