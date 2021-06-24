@@ -18,6 +18,7 @@ The [MOSIM (meta)](https://github.com/Daimler/mosim) repository is a meta reposi
 ## Documentation
 
 This wiki contains documentation of the framework and several tutorials for its usage. If you are new to the framework, we recommend the following introductory articles:
+
   * [What is the MOSIM Framework?](./Introduction)
   * [Components of the Framework](./Components-of-the-Framework)
   * [Repository Structure](https://github.com/Daimler/MOSIM_Core/wiki/Repository-Structure)
@@ -40,6 +41,7 @@ If you want to receive the latest version of the framework, you can clone and de
 ### Developing MMUs
 
 If you are a MMU developer and want to create new motion models, we do recommend to first reading the [prerequisites for MMU development](https://github.com/Daimler/MOSIM_Core/wiki/What-do-I-need-for-MMU-development%3F). In addition, we provided several articles on MMU development: 
+
      * [Prerequisites for MMU Development](https://github.com/Daimler/MOSIM_Core/wiki/What-do-I-need-for-MMU-development%3F)
      * [From MoCap to MMU](https://github.com/Daimler/MOSIM_Core/wiki/From-MoCap-to-MMU)
      * [Introduction to Unity Animators](https://github.com/Daimler/MOSIM_Core/wiki/Introduction-to-Unity-Animators)
