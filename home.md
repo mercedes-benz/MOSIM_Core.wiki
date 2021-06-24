@@ -42,13 +42,13 @@ If you want to receive the latest version of the framework, you can clone and de
 
 If you are a MMU developer and want to create new motion models, we do recommend to first reading the [prerequisites for MMU development](https://github.com/Daimler/MOSIM_Core/wiki/What-do-I-need-for-MMU-development%3F). In addition, we provided several articles on MMU development: 
 
-     * [Prerequisites for MMU Development](https://github.com/Daimler/MOSIM_Core/wiki/What-do-I-need-for-MMU-development%3F)
-     * [From MoCap to MMU](https://github.com/Daimler/MOSIM_Core/wiki/From-MoCap-to-MMU)
-     * [Introduction to Unity Animators](https://github.com/Daimler/MOSIM_Core/wiki/Introduction-to-Unity-Animators)
-     * [MMU Generator](https://github.com/Daimler/MOSIM_Tools/wiki/MMU-Generator)
-     * [MMUs in Unity](https://github.com/Daimler/MOSIM_Core/wiki/MMUs-in-Unity)
-     * [MMUs in Python](https://github.com/Daimler/MOSIM_Core/wiki/MMUs-in-Python)
-     * [MMUs in C#](https://github.com/Daimler/MOSIM_Core/wiki/MMUs-in-C%23)
+* [Prerequisites for MMU Development](https://github.com/Daimler/MOSIM_Core/wiki/What-do-I-need-for-MMU-development%3F)
+* [From MoCap to MMU](https://github.com/Daimler/MOSIM_Core/wiki/From-MoCap-to-MMU)
+* [Introduction to Unity Animators](https://github.com/Daimler/MOSIM_Core/wiki/Introduction-to-Unity-Animators)
+* [MMU Generator](https://github.com/Daimler/MOSIM_Tools/wiki/MMU-Generator)
+* [MMUs in Unity](https://github.com/Daimler/MOSIM_Core/wiki/MMUs-in-Unity)
+* [MMUs in Python](https://github.com/Daimler/MOSIM_Core/wiki/MMUs-in-Python)
+* [MMUs in C#](https://github.com/Daimler/MOSIM_Core/wiki/MMUs-in-C%23)
 
 ## Contributing
 
