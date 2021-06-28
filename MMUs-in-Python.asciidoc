@@ -55,3 +55,27 @@ When developing MMUs in Python, there are a couple of things to consider.
 * Datatypes are defined in a sub-package .ttpyes (e.g. `from MMIStandard.core.ttypes import MBoolResponse`)
 * Some functions require an "MBoolResponse" return. Returning a boolean here is not sufficient. 
 
+MotionModelInterface.__init__
+* The init method provides scene and service access, which can be used to access further services (e.g. `service_access.GetRetargetingService()`)
+* The init method can be utilized to load data (e.g. load the neural network, the motion database, etc.)
+
+MotionModelInterface.Initialize
+* In the initialize, the avatar description of the target avatar is provided
+* Initialize your own skeleton and a scaling function here. The retargeting service does not solve scaling issues
+
+MotionModelInterface.AssignInstruction
+* In the AssignInstruction method, an instruction object is provided
+* Use the instruction to prepare motion synthesis, e.g. setting the current position, planning paths, etc.
+
+MotionModelInterface.DoStep
+* This is the core simulation loop
+* create new frames and send them to the framework
+* At least copy the simulation state to the result:
+
+```python
+simres = MSimulationResult()
+simres.Posture = simulationState.Current
+simres.Events = simulationState.Events
+simres.SceneManipulations = simulationState.SceneManipulations
+simres.Constraints = simulationState.Constraints
+```
