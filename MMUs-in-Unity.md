@@ -124,7 +124,7 @@ if (!wasConstraint)
 
 ```
 
-Still inside the `AssignInstruction method, we want to prepare the animator to start playing the animation in the next DoStep call. As the MMU itself is running in a separate thread, all Unity related code has to be executed on the main thread. In order to facilitate this parallelism, the base mmu class provides an `ExecuteOnMainThread` method, which can be provided some additional code. For this example, we first assign the current animation state and compute the blending weight as described in the [last chapter](https://github.com/Daimler/MOSIM_Core/wiki/Introduction-to-Unity-Animators). In addition, we update the animator by a very small section, to initialize the animation and force the current animation state to not be in "Idle". 
+Still inside the `AssignInstruction` method, we want to prepare the animator to start playing the animation in the next DoStep call. As the MMU itself is running in a separate thread, all Unity related code has to be executed on the main thread. In order to facilitate this parallelism, the base mmu class provides an `ExecuteOnMainThread` method, which can be provided some additional code. For this example, we first assign the current animation state and compute the blending weight as described in the [last chapter](https://github.com/Daimler/MOSIM_Core/wiki/Introduction-to-Unity-Animators). In addition, we update the animator by a very small section, to initialize the animation and force the current animation state to not be in "Idle". 
 
 ```cs
 
