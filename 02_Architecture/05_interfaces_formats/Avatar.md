@@ -62,12 +62,12 @@ To represent the information of the transferred rotation/position data and its o
 | Zrotation      | See bvh     |
 | Wrotation      | See bvh     |
 
-We assume a right-handed coordinate system with +z as the global up axis and +x as the global forward axis. The joint location is defined in the parent joints coordinate system. The bone orientation is explicitly defined by the offset rotation of the joint. We assume the direction of the bone to be aligned with z-axis of the local coordinate system (see figure 49). Using the channels, rotations around these local axes can be unlocked. Hence, any arbitrary number of channels is valid. In case of the knee-joint, for example, the Channels would be set to [Xrotation, Zrotation], where Xrotation defines the rotation of the knee itself and Zrotation the twist of the calf bone. 
+We assume a left-handed coordinate system with +y as the global up axis and +z as the global forward axis. The joint location is defined in the parent joints coordinate system. The bone orientation is explicitly defined by the offset rotation of the joint. We assume the direction of the bone to be aligned with y-axis of the local coordinate system (see figure 49). Using the channels, rotations around these local axes can be unlocked. Hence, any arbitrary number of channels is valid. In case of the knee-joint, for example, the Channels would be set to [Xrotation, Zrotation], where Xrotation defines the rotation of the knee itself and Zrotation the twist of the calf bone. 
 The global transform matrix Mjoint of a single joint can be computed with
 
 With Mparent being the parents global transform matrix, Ojoint the offset and ROjoint the rotational offset of the joint. MAjoint then describes the animation transform matrix built by subsequently applying the animation rotations and animation offsets in order of the defined channels. 
 
-![image](uploads/d2c5580966849134a7c8179d72bc3e43/image.png)
+![image](Skeleton/JointFigure.png)
 
 The information above is only exchanged during simulation initiation. During the simulation itself, MMUs, Co-Simulator and Target Engine can reduce the information flow to only exchange joint rotation information using MAvatarPostureValues. MMUs can further reduce the network traffic by announcing to only transfer a limited amount of data. A grasping MMU, for example, might only want to share rotation information regarding the hands, but not the rest of the body. The joint hierarchy and channel information define the semantics of PostureData. In the appendix (6.2), an example listing is available, which defines the full body hierarchy as well as the joint hierarchy inside the individual hands. They were separated for visual purposes in this document. As a zero posture, a T-posture with parallel legs and feet flat on the ground is expected. The specific joint offsets are depending on the proportions and size of the target avatar. 
 
