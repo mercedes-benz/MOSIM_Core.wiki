@@ -378,5 +378,7 @@ else
 ```
 Scaling the blending factor with a better ease function, e.g. using a sine function, an even smoother transition can be achieved. 
 
+The complete source code using transition blending and partial motion information can be downloaded as **[WaveMMU_complete.cs](WaveMMU_complete.cs)**. 
+
 
 
