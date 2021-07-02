@@ -240,7 +240,7 @@ The generated MMU can now be unzipped and the containing folder can be copied to
 
 In many cases, only part of the body will be simulated. In our case, only the left arm is relevant. The rest of the body, can be controlled by other MMUs. Due to the hierarchical execution of the MMUs, we do not want to override the rest of the animation. Hence, we can let the Locomotion MMU generate walking, and purely simulate the arm movement, by only transferring part of the animation to the MOSIM framework. I propose the following extensions to MAvatarPostureValues, to copy and transfer partial joint information. This is currently not yet integrated to the core framework, hence it has to be defined in the MMU directly. You can simply copy the following code after your MMU class. 
 
-The complete source code using transition blending and partial motion information can be downloaded as **[WaveMMU_complete.cs](WaveMMU_complete.cs)**. 
+The complete source code using transition blending and partial motion information can be downloaded as **[WaveMMU_complete.cs](UnityMMUs/WaveMMU_complete.cs)**. 
 
 ```cs
 
@@ -378,7 +378,7 @@ else
 ```
 Scaling the blending factor with a better ease function, e.g. using a sine function, an even smoother transition can be achieved. 
 
-The complete source code using transition blending and partial motion information can be downloaded as **[WaveMMU_complete.cs](WaveMMU_complete.cs)**. 
+The complete source code using transition blending and partial motion information can be downloaded as **[WaveMMU_complete.cs](UnityMMUs/WaveMMU_complete.cs)**. 
 
 
 
