@@ -12,6 +12,7 @@
       * [Target Engine (Unity)](https://github.com/Daimler/mosim_core/wiki/IntegratingFramework)
       * [Manual Compilation](https://github.com/Daimler/mosim_core/wiki/CompileFramework)
   * MMU Development
+     * [Prerequisites for MMU Development](https://github.com/Daimler/MOSIM_Core/wiki/What-do-I-need-for-MMU-development%3F)
      * [From MoCap to MMU](https://github.com/Daimler/MOSIM_Core/wiki/From-MoCap-to-MMU)
      * [Introduction to Unity Animators](https://github.com/Daimler/MOSIM_Core/wiki/Introduction-to-Unity-Animators)
      * [MMU Generator](https://github.com/Daimler/MOSIM_Tools/wiki/MMU-Generator)
@@ -23,12 +24,12 @@
     * Integration in UE4
     * Integration in 3rd Party Engines
   * [Service Development](https://github.com/Daimler/mosim_core/wiki/ServiceDevelopment)
-  * Intermediate Skeleton & Retargeting
+  * [Intermediate Skeleton & Retargeting](https://github.com/Daimler/MOSIM_Core/wiki/Intermediate-Skeleton-&-Retargeting)
     * Concept of the Intermediate Skeleton
-    * Retargeting Service
-    * Retargeting Configurator
+    * Retargeting Service and Configurator
     * Retargeting in Unity
     * Retargeting in UE4
+  * Constraints
 ## [List of Basic MMUs](https://github.com/Daimler/MOSIM_Core/wiki/mmu_home)
 ## [API - Reference](https://github.com/Daimler/MOSIM_Core/wiki/07_index)
 ## Known Issues

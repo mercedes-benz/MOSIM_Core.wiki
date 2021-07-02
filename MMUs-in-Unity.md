@@ -43,7 +43,9 @@ The MSimulationState contains two avatar definitions.
 
 ## Example MMU: Waving
 
-Please remember, that creating a new MMU can remove the old status, hence back up your progress regularly. In addition, the MMU Generator currently does not support a persistent state. Hence, after every restart, the whole MMU generation process has to be repeated from the start. We provide the source code of the WaveMMU as well as all of the assets as a [Unity Package](UnityMMUs/WaveMMU.unitypackage). If you want to utilize the MMU Generator to export this MMU, please be aware, that you have to start a new MMU Generation process and copy the source code manually to be able to export the MMU later on. 
+Please remember, that creating a new MMU can remove the old status, hence back up your progress regularly. In addition, the MMU Generator currently does not support a persistent state. Hence, after every restart, the whole MMU generation process has to be repeated from the start. We provide the source code of the WaveMMU as well as all of the assets as a **[Unity Package](UnityMMUs/WaveMMU.unitypackage)**. If you want to utilize the MMU Generator to export this MMU, please be aware, that you have to start a new MMU Generation process and copy the source code manually to be able to export the MMU later on. 
+
+In addition, you can download the **[Simple Wave MMU script](UnityMMUs/WaveMMU_simple.cs)**, containing the complete source code described below. 
 
 For the Waving MMU, we created a new MMU called "WaveMMU", without providing a motion capture recording. As a result, a new folder named WaveMMU was created in the asset library, containing a WaveMMU-prefab and a WaveMMU-script. The script is not usable at the start, e.g. because the AssignInstruction method throws an error by default. In addition, the default avatar in the scene should contain a component for this WaveMMU-script and an animator component. For the description on how the animations and the animator are created, please check [the previous section](https://github.com/Daimler/MOSIM_Core/wiki/Introduction-to-Unity-Animators) of our documentation. 
 
@@ -55,16 +57,24 @@ At the start, we opened the WaveMMU script in visual studio, added a class membe
 
 protected override void Awake()
 {
-   ...
-   //Get the animator (needs to be added in before)
+   // Assign the name of the MMU. This name should correspond to the GameObject name, the prefab asset, and the MMU folder. 
+   this.Name = "WaveMMU";
+
+   // Assign the motion type of the MMU. This motion type will be utilized to assign Instr
+   this.MotionType = "Pose/Wave";
+
+   // Auto generated source code for assignemnt of root transform and root bone:
+   this.Pelvis = this.gameObject.GetComponentsInChildren<Transform>().First(s => s.name == "pelvis");
+   this.RootTransform = this.transform;
+
+   // Get the animator (needs to be added in before)
    this.animator = this.GetComponent<Animator>();
 
-   //Disable the animator at the beginning (otherwise retargeting won't work)
+   // Disable the animator at the beginning (otherwise retargeting won't work)
    this.animator.enabled = false;
-
-   // set culling mode to animate always. 
    this.animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
 
+   // It is important that the bone assignment is done before the base class awake is called
    base.Awake();
 }
 
@@ -74,23 +84,25 @@ Inside the `AssignInstruction` method, the goal should be assigned. We assume, t
 
 ```cs
 
-// placeholder for the target position
-Vector3 target_position = new Vector3(0,0,0);
+//Assign the instruction to the class variable
+this.instruction = instruction;
+
+Vector3 target_position = new Vector3(0, 0, 0);
 bool wasConstraint = false;
 
 // Check if the target id is a constraint
 foreach (MConstraint c in instruction.Constraints)
 {
-   if(c.ID == instruction.Properties["TargetID"] && c.GeometryConstraint != null)
+   if (c.ID == instruction.Properties["TargetID"] && c.GeometryConstraint != null)
    {
       // Constraint found
       Quaternion parentRot = Quaternion.identity;
       Vector3 parentPos = Vector3.zero;
       if (!string.IsNullOrEmpty(c.GeometryConstraint.ParentObjectID))
       {
-         // has a parent
-         var parent = this.SceneAccess.GetSceneObjectByID(c.GeometryConstraint.ParentObjectID);
-         if(parent != null)
+      // has a parent
+      var parent = this.SceneAccess.GetSceneObjectByID(c.GeometryConstraint.ParentObjectID);
+         if (parent != null)
          {
             parentRot = parent.Transform.Rotation.ToQuaternion();
             parentPos = parent.Transform.Position.ToVector3();
@@ -102,32 +114,35 @@ foreach (MConstraint c in instruction.Constraints)
       break;
    }
 }
+...
 
 ```
 If there is no constraint provided, we search for a scene object via the scene access. If there is no object exists with the defined constraint, we return a bad return value and a debug message. 
 
 ```cs
 
+...
 // If no constraint, check if there is a suitable scene object
 if (!wasConstraint)
 {
    var mobj = this.SceneAccess.GetSceneObjectByID(this.instruction.Properties["TargetID"]);
-   if(mobj == null)
+   if (mobj == null)
    {
-      // No scene object, hence return an error. 
       MBoolResponse result = new MBoolResponse(false);
       result.LogData = new List<string>() { "Target Constraint or Object not found with ID: " + this.instruction.Properties["TargetID"] };
       return result;
    }
    target_position = mobj.Transform.Position.ToVector3();
 }
+...
 
 ```
 
-Still inside the `AssignInstruction method, we want to prepare the animator to start playing the animation in the next DoStep call. As the MMU itself is running in a separate thread, all Unity related code has to be executed on the main thread. In order to facilitate this parallelism, the base mmu class provides an `ExecuteOnMainThread` method, which can be provided some additional code. For this example, we first assign the current animation state and compute the blending weight as described in the [last chapter](https://github.com/Daimler/MOSIM_Core/wiki/Introduction-to-Unity-Animators). In addition, we update the animator by a very small section, to initialize the animation and force the current animation state to not be in "Idle". 
+Still inside the `AssignInstruction` method, we want to prepare the animator to start playing the animation in the next DoStep call. As the MMU itself is running in a separate thread, all Unity related code has to be executed on the main thread. In order to facilitate this parallelism, the base mmu class provides an `ExecuteOnMainThread` method, which can be provided some additional code. For this example, we first assign the current animation state and compute the blending weight as described in the [last chapter](https://github.com/Daimler/MOSIM_Core/wiki/Introduction-to-Unity-Animators). In addition, we update the animator by a very small section, to initialize the animation and force the current animation state to not be in "Idle". 
 
 ```cs
 
+...
 this.ExecuteOnMainThread(() =>
 {
    this.AssignPostureValues(state.Current);
@@ -143,7 +158,10 @@ this.ExecuteOnMainThread(() =>
 
    // Initial animator update to start the trigger
    this.animator.Update(0.01f);
+
 });
+
+return new MBoolResponse(true);
 
 ```
 
@@ -151,24 +169,43 @@ Now we have prepared the MMU for execution and return a positive value in the `A
 
 ```cs
 
-//Execute the instruction on the main thread (required in order to access unity functionality)
-this.ExecuteOnMainThread(() =>
+public override MSimulationResult DoStep(double time, MSimulationState state)
 {
-   this.AssignPostureValues(state.Current);
-   this.animator.Update((float)time);
-
-   if (this.animator.GetCurrentAnimatorStateInfo(0).IsName("Idle"))
+   //Create a new simulation result
+   MSimulationResult result = new MSimulationResult()
    {
-      result.Events.Add(new MSimulationEvent(this.instruction.Name, mmiConstants.MSimulationEvent_End, this.instruction.ID));
-   }
+      Posture = state.Current,
+      Constraints = state.Constraints != null ? state.Constraints : new List<MConstraint>(),
+      Events = state.Events != null ? state.Events : new List<MSimulationEvent>(),
+      SceneManipulations = state.SceneManipulations != null ? state.SceneManipulations : new List<MSceneManipulation>(),
+   };
 
-   MAvatarPostureValues simVals = this.GetRetargetedPosture();
-   result.Posture = simVals;
-});
+   //Execute the instruction on the main thread (required in order to access unity functionality)
+   this.ExecuteOnMainThread(() =>
+   {
+      this.AssignPostureValues(state.Current);
+      this.animator.Update((float)time);
+
+      if (this.animator.GetCurrentAnimatorStateInfo(0).IsName("Idle"))
+      {
+         result.Events.Add(new MSimulationEvent(this.instruction.Name, mmiConstants.MSimulationEvent_End, this.instruction.ID));
+      }
+
+      MAvatarPostureValues simVals = this.GetRetargetedPosture();
+      result.Posture = simVals;
+   });
+
+   //To do -> insert your do step code in here
+
+   return result;
+}
 
 ```
 
-With this change, we have prepared the animation code. Inside the Unity editor, we want to ensure, that the "waving" animation controller is assigned to the animation component of the scene avatar and that the WaveMMU component is already set up. In addition, we can use the "MMUAdapter" component to debug our MMU directly within the MMU Generator. After the MMUAdapter is added and set up, we can run the "MMU Generator" project and it should connect to the launcher (provided, it is started). In addition, we now should set up a target-engine project to call the wave mmu. For this purpose, we do recommend using the [Demo Project](https://github.com/Daimler/MOSIM_Demos) and more specifically, the [Single MMUs Scene](https://github.com/Daimler/MOSIM_Demos/tree/master/Unity/Assets/MMI/Scenes/SingleMMUs). Inside the scene script behavior, we can change one of the buttons to call our wave with the following code. It assumes, that there is a scene object setup with a MMISceneObject component attached, which is called "WaveObject". You can, however, utilize any MMISceneObject within the scene for this purpose. Alternatively, a MGeometryConstraint could have been generated with a hard-coded world position. 
+The end-condition (`this.animator.GetCurrentAnimatorStateInfo(0).IsName("Idle")`) can only be used, if the transition time inside the animator from the Idle state is set to 0 and the "Has Exit Time" toggle is not set. For more information, please consult the **[Documentation on Animator Development](https://github.com/Daimler/MOSIM_Core/wiki/Introduction-to-Unity-Animators#creating-an-animation-controller-and-blend-tree)**.
+
+### Testing the MMU
+With this change, we have prepared the animation code. Inside the Unity editor, we want to ensure, that the "waving" animation controller is assigned to the animation component of the scene avatar and that the WaveMMU component is already set up. In addition, we can use the "MMUAdapter" component to debug our MMU directly within the MMU Generator (For more information check the **[MMU Generator Documentation](https://github.com/Daimler/MOSIM_Tools/wiki/MMU-Generator#testing-a-mmu)**. After the MMUAdapter is added and set up, we can run the "MMU Generator" project and it should connect to the launcher (provided, it is started). In addition, we now should set up a target-engine project to call the wave mmu. For this purpose, we do recommend using the [Demo Project](https://github.com/Daimler/MOSIM_Demos) and more specifically, the [Single MMUs Scene](https://github.com/Daimler/MOSIM_Demos/tree/master/Unity/Assets/MMI/Scenes/SingleMMUs). Inside the scene script behavior, we can change one of the buttons to call our wave with the following code. It assumes, that there is a scene object setup with a MMISceneObject component attached, which is called "WaveObject". You can, however, utilize any MMISceneObject within the scene for this purpose. Alternatively, a MGeometryConstraint could have been generated with a hard-coded world position. 
 
 ```cs
 
@@ -198,6 +235,8 @@ The generated MMU can now be unzipped and the containing folder can be copied to
 ### Sending Partial Motion Information
 
 In many cases, only part of the body will be simulated. In our case, only the left arm is relevant. The rest of the body, can be controlled by other MMUs. Due to the hierarchical execution of the MMUs, we do not want to override the rest of the animation. Hence, we can let the Locomotion MMU generate walking, and purely simulate the arm movement, by only transferring part of the animation to the MOSIM framework. I propose the following extensions to MAvatarPostureValues, to copy and transfer partial joint information. This is currently not yet integrated to the core framework, hence it has to be defined in the MMU directly. You can simply copy the following code after your MMU class. 
+
+The complete source code using transition blending and partial motion information can be downloaded as **[WaveMMU_complete.cs](WaveMMU_complete.cs)**. 
 
 ```cs
 
