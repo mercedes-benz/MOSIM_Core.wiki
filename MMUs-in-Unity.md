@@ -84,36 +84,39 @@ Inside the `AssignInstruction` method, the goal should be assigned. We assume, t
 
 ```cs
 
-//Assign the instruction to the class variable
-this.instruction = instruction;
-
-Vector3 target_position = new Vector3(0, 0, 0);
-bool wasConstraint = false;
-
-// Check if the target id is a constraint
-foreach (MConstraint c in instruction.Constraints)
+public override MBoolResponse AssignInstruction(MInstruction instruction, MSimulationState state)
 {
-   if (c.ID == instruction.Properties["TargetID"] && c.GeometryConstraint != null)
+   //Assign the instruction to the class variable
+   this.instruction = instruction;
+
+   Vector3 target_position = new Vector3(0, 0, 0);
+   bool wasConstraint = false;
+
+   // Check if the target id is a constraint
+   foreach (MConstraint c in instruction.Constraints)
    {
-      // Constraint found
-      Quaternion parentRot = Quaternion.identity;
-      Vector3 parentPos = Vector3.zero;
-      if (!string.IsNullOrEmpty(c.GeometryConstraint.ParentObjectID))
+      if (c.ID == instruction.Properties["TargetID"] && c.GeometryConstraint != null)
       {
-      // has a parent
-      var parent = this.SceneAccess.GetSceneObjectByID(c.GeometryConstraint.ParentObjectID);
-         if (parent != null)
+         // Constraint found
+         Quaternion parentRot = Quaternion.identity;
+         Vector3 parentPos = Vector3.zero;
+         if (!string.IsNullOrEmpty(c.GeometryConstraint.ParentObjectID))
          {
-            parentRot = parent.Transform.Rotation.ToQuaternion();
-            parentPos = parent.Transform.Position.ToVector3();
+         // has a parent
+         var parent = this.SceneAccess.GetSceneObjectByID(c.GeometryConstraint.ParentObjectID);
+            if (parent != null)
+            {
+               parentRot = parent.Transform.Rotation.ToQuaternion();
+               parentPos = parent.Transform.Position.ToVector3();
+            }
          }
+         // Transform to global space
+         target_position = parentRot * c.GeometryConstraint.ParentToConstraint.Position.ToVector3() + parentPos;
+         wasConstraint = true;
+         break;
       }
-      // Transform to global space
-      target_position = parentRot * c.GeometryConstraint.ParentToConstraint.Position.ToVector3() + parentPos;
-      wasConstraint = true;
-      break;
    }
-}
+
 ...
 
 ```
@@ -122,18 +125,19 @@ If there is no constraint provided, we search for a scene object via the scene a
 ```cs
 
 ...
-// If no constraint, check if there is a suitable scene object
-if (!wasConstraint)
-{
-   var mobj = this.SceneAccess.GetSceneObjectByID(this.instruction.Properties["TargetID"]);
-   if (mobj == null)
+   // If no constraint, check if there is a suitable scene object
+   if (!wasConstraint)
    {
-      MBoolResponse result = new MBoolResponse(false);
-      result.LogData = new List<string>() { "Target Constraint or Object not found with ID: " + this.instruction.Properties["TargetID"] };
-      return result;
+      var mobj = this.SceneAccess.GetSceneObjectByID(this.instruction.Properties["TargetID"]);
+      if (mobj == null)
+      {
+         MBoolResponse result = new MBoolResponse(false);
+         result.LogData = new List<string>() { "Target Constraint or Object not found with ID: " + this.instruction.Properties["TargetID"] };
+         return result;
+      }
+      target_position = mobj.Transform.Position.ToVector3();
    }
-   target_position = mobj.Transform.Position.ToVector3();
-}
+
 ...
 
 ```
@@ -143,26 +147,26 @@ Still inside the `AssignInstruction` method, we want to prepare the animator to 
 ```cs
 
 ...
-this.ExecuteOnMainThread(() =>
-{
-   this.AssignPostureValues(state.Current);
+   this.ExecuteOnMainThread(() =>
+   {
+      this.AssignPostureValues(state.Current);
 
-   var dir = this.transform.TransformDirection(target_position - this.transform.position).normalized;
+      var dir = this.transform.TransformDirection(target_position - this.transform.position).normalized;
 
-   dir = Vector3.ProjectOnPlane(dir, Vector3.up);
-   float angle = Mathf.Clamp(Vector2.SignedAngle(new Vector2(0, 1), new Vector2(dir.x, dir.z)) / 90, -1, 1);
+      dir = Vector3.ProjectOnPlane(dir, Vector3.up);
+      float angle = Mathf.Clamp(Vector2.SignedAngle(new Vector2(0, 1), new Vector2(dir.x, dir.z)) / 90, -1, 1);
 
-   animator.SetFloat("WaveBlend", angle);
-   animator.SetLayerWeight(1, 1);
-   animator.SetTrigger("Wave");
+      animator.SetFloat("WaveBlend", angle);
+      animator.SetLayerWeight(1, 1);
+      animator.SetTrigger("Wave");
 
-   // Initial animator update to start the trigger
-   this.animator.Update(0.01f);
+      // Initial animator update to start the trigger
+      this.animator.Update(0.01f);
 
-});
+   });
 
-return new MBoolResponse(true);
-
+   return new MBoolResponse(true);
+}
 ```
 
 Now we have prepared the MMU for execution and return a positive value in the `AssignInstruction`. To execute the animation, we have to extend the `DoStep` method. By default, the method already prepares a return value, which forwards all events, poses, and scene changes provided in the input. We extend the return value, by calling our animator to animate for the provided time. In case, the animator is back in the state "Idle", we want to return an end event. In case, we either did set up a transition window from the idle to the waving state, or we did not invoke the animator update in the AssignInstruction (see above), the animation would still be in the idle state and directly return an end event without actually executing the animation. 
