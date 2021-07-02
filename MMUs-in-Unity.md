@@ -228,6 +228,8 @@ this.CoSimulator.AssignInstruction(waveObject, new MSimulationState() { Initial 
 
 Now we can start the target engine scene and upon clicking the respective button, the target avatar will perform the wave action and wave towards the "WaveObject". 
 
+### Exporting the MMU
+
 In order to export the MMU, we have to ensure, that the prefab-asset (WaveMMU.prefab) has the animator component assigned. To do that, open the prefab by double-clicking it, and assign the waving animator controller. Afterwards, press the left arrow on the top left of the hierarchy to return to the main scene. 
 
 <img alt="Wave MMU Prefab Setup" src="UnityMMUs/WaveMMUPrefab.png" width="50%" />
