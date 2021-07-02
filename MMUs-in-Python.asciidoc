@@ -6,7 +6,7 @@ Unlike the CSharp-based MMUs, there are no dlls to integrate. However, we recomm
 
 For distributing MMUs written in python, please do not forget to provide your own Python environment with all required packages. 
 
-We provide an example MMU for streaming BVH file content to the MOSIM Framework in the repository under **[`BasicMMUs/Python-MMUs/ExampleBVH/`](https://github.com/Daimler/MOSIM_Core/tree/develop/BasicMMus/Python-MMUs/ExampleBVH)**
+We provide an example MMU for streaming BVH file content to the MOSIM Framework in the repository under **[BasicMMUs/Python-MMUs/ExampleBVH/](https://github.com/Daimler/MOSIM_Core/tree/develop/BasicMMus/Python-MMUs/ExampleBVH)**
 
 ## MMU Functions
 The following MMU functions must be implemented. The MMU Interface is defined in the [MMU thrift file](https://github.com/Daimler/MOSIM_Core/blob/master/Framework/LanguageSupport/thrift/mmi/mmu.thrift).
