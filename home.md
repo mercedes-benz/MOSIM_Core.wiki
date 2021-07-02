@@ -40,7 +40,7 @@ If you want to receive the latest version of the framework, you can clone and de
 
 ### Developing MMUs
 
-If you are a MMU developer and want to create new motion models, we do recommend to first reading the [prerequisites for MMU development](https://github.com/Daimler/MOSIM_Core/wiki/What-do-I-need-for-MMU-development%3F). In addition, we provided several articles on MMU development: 
+If you are a MMU developer and want to create new motion models, we do recommend to first reading the [prerequisites for MMU development](https://github.com/Daimler/MOSIM_Core/wiki/What-do-I-need-for-MMU-development). In addition, we provided several articles on MMU development: 
 
 * [Prerequisites for MMU Development](https://github.com/Daimler/MOSIM_Core/wiki/What-do-I-need-for-MMU-development%3F)
 * [From MoCap to MMU](https://github.com/Daimler/MOSIM_Core/wiki/From-MoCap-to-MMU)
