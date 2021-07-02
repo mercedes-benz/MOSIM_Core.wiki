@@ -228,6 +228,17 @@ this.CoSimulator.AssignInstruction(waveObject, new MSimulationState() { Initial 
 
 Now we can start the target engine scene and upon clicking the respective button, the target avatar will perform the wave action and wave towards the "WaveObject". 
 
+### Renaming the MMU
+
+It is possible to rename MMUs in the MMU Generator. As different components of the debugging adapter and MMU generator depend on the name, it must be changed in the following places: 
+* inside the mmu script: renaming the this.Name field to the new name
+* inside the Unity inspector: renaming the game object
+* inside the description.json: renaming the MMU name
+* inside the project assets: renaming the folder containing the MMU prefab and description file
+* inside the project assets: renaming the prefab asset
+
+After renaming, the MMU Generator will not be able to export the MMU anymore. To export the MMU, a new process using the MMU Generator must be started. Please be aware, that the MMU Generator will overwrite your current status if you start a new MMU with the name of an existing one inside your project, and do not forget to generate frequent backups of your code. 
+
 ### Exporting the MMU
 
 In order to export the MMU, we have to ensure, that the prefab-asset (WaveMMU.prefab) has the animator component assigned. To do that, open the prefab by double-clicking it, and assign the waving animator controller. Afterwards, press the left arrow on the top left of the hierarchy to return to the main scene. 
