@@ -10,7 +10,8 @@
   * Setting up the MMI-Environment
       * [Setup Releases](https://github.com/Daimler/mosim_core/wiki/InstallPrecompiled)
       * [Target Engine (Unity)](https://github.com/Daimler/mosim_core/wiki/IntegratingFramework)
-      * [Manual Compilation](https://github.com/Daimler/mosim_core/wiki/CompileFramework)
+      * [Deployment from Source](https://github.com/Daimler/mosim_core/wiki/CompileFramework)
+      * [Manual Deployment](https://github.com/Daimler/MOSIM_Core/wiki/Deployment-Procedure-of-the-Framework)
   * MMU Development
      * [Prerequisites for MMU Development](https://github.com/Daimler/MOSIM_Core/wiki/What-do-I-need-for-MMU-development)
      * [From MoCap to MMU](https://github.com/Daimler/MOSIM_Core/wiki/From-MoCap-to-MMU)
