@@ -24,3 +24,10 @@ Download Blender version 2.83 (e.g. using [this permalink](https://ftp.halifax.r
 
 Update pip in the python environment contained inside of blender using 
 `Blender\2.83\python\bin\python.exe -m pip install --upgrade pip`. Install the MMIPython and MMIStandard pip packages from `Core/Framework/LanguageSupport/python` to the python environment contained in Blender. Copy all relevant files to the build BlenderIK folder. Copy the BlenderIK service to `Environment/Services/BlenderIK`. For more information, please consider the respective deploy script in the BlenderIK folder. 
+
+## CSharp Services: Posture Blending and Retargeting
+In order to deploy the CSharp based services (PostureBlendingService, RetargetingService), open the respective solutions (e.g. [`Services/PostureBlendingService/PostureBlendingService.sln`](https://github.com/Daimler/MOSIM_Services/tree/master/PostureBlendingService)). 
+`in Visual Studio and build the respective solutions. To update the Core dependencies, ensure that the MOSIM dlls (MMICSharp.dll, MMIStandard.dll, etc.) in Services/MMICSharp are up to date. This process is done automatically when using the deploy scripts from the meta-git repository. Copy the generated file to the environment (e.g. to `Environment/Services/PostureBlendingService`). 
+
+## Unity Services: UnityPathPlanning
+To deploy Unity services, ensure that the correct Core-libraries are inside the Unity project (e.g. MMICSharp.dll, MMIStandard.dll). This step is done automatically when using the deploy scripts from the meta-git repository. To deploy the service, open the unity project (e.g. [`Services/UnityPathPlanning/UnityPathPlanning`](https://github.com/Daimler/MOSIM_Services/tree/master/UnityPathPlanning/UnityPathPlanningService)) in Unity and build the project as a game. Copy the generated game to your Environment (e.g. `Environment/Services/UnityPathPlanning`). 
