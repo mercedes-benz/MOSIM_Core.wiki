@@ -15,10 +15,6 @@ meta git clone https://github.com/Daimler/MOSIM.git
 
 This will not only clone the main deploy functionality but the MOSIM Core, Services, Tools and Demos folder as well. 
 
-| Note |
-| ------ |
-| At the moment, please switch to the branch feature/Deploy/ScriptDeploy using the command <br /><br /> ```meta git checkout origin/feature/Deploy/ScriptDeploy``` |
-
 ## Deploy Scripts 
 
 You will find several deploy related scripts in the cloned mosim folder:
