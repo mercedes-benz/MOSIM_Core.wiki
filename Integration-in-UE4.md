@@ -25,8 +25,9 @@ The `deploy.bat` script does not include all relevant components needed for the 
 > 	- RetargetingService
 > 	- StandaloneSkeletonAccess
 - When the Unreal Engine is started, enable the „Developers Content“ in the Content Browser to use the additional MOSIM components for Unreal
-- The MOSIM Plugin includes at the moment 7 different components:
-_TODO: Insert image_
+- The MOSIM Plugin includes at the moment 7 different components
+
+![Additional components in MOSIM Plugin](uploads\UE4 Integration\AdditionalComponentsInMOSIMPlugin.png)
 
 ### MMIAvatar
 - This class has to be applied for the MOSIM Avatar
@@ -35,6 +36,8 @@ _TODO: Insert image_
 - The following options are available in the details panel:
 	- Mesh -> Skeletal Mesh: Select the 3D model for your avatar
 	- MOSIM Properties -> Reference Posture File: Select *.mos file neccessary for the retargeting service. The plugin automatically searches through the project content and assigns the first file it finds. Please check.
+
+![Avatar Reference Posture](uploads\UE4 Integration\AvatarReferencePosture.png)
 
 ### MMISceneObject
 - Class that allows the user to mark objects (AActors) in the scene as MMISceneObjects and therefore as MSceneObjects
@@ -82,7 +85,8 @@ _TODO: Insert image_
 		- Executes the Ajan Agent and thus the corresponding Behavior Tree for the selected MMIAvatar (Create Agent has to be executed beforehand)
 	- Synchronize MScene Objects
 		- Load all MSceneObjects in the scene into the Knowledge Repository defined with the Knowledge Repo URI
-_TODO: add image_
+
+![AjanAgent DetailsPanel](uploads\UE4 Integration\AjanAgentDetailsPanel.png)
 
 ### Avatar Behavior
 - Helper class, that allows the executed instructions for MMIAvatars in the scene without a connection to Ajan
@@ -119,7 +123,7 @@ _TODO: add image_
 - Unrequired and outdated, has not to be utilized any more
 
 ## The Unreal Plugin for MOSIM Architecture
-_TODO: add image_
+![MOSIM Architecture](uploads\UE4 Integration\MOSIMArchitecture.png)
 
 ### SimulationController
 The SimulationController orchestrates the complete simulation. In the following, the most important functionality of the SimulationController is explained in a chronological order. 
