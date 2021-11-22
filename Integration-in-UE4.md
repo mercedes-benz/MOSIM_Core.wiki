@@ -37,7 +37,7 @@ The `deploy.bat` script does not include all relevant components needed for the 
 	- Mesh -> Skeletal Mesh: Select the 3D model for your avatar
 	- MOSIM Properties -> Reference Posture File: Select *.mos file neccessary for the retargeting service. The plugin automatically searches through the project content and assigns the first file it finds. Please check.
 
-![Avatar Reference Posture](uploads\UE4-Integration\AvatarReferencePosture.png)
+![Avatar Reference Posture](uploads/UE4-Integration/AvatarReferencePosture.png)
 
 ### MMISceneObject
 - Class that allows the user to mark objects (AActors) in the scene as MMISceneObjects and therefore as MSceneObjects
@@ -86,7 +86,7 @@ The `deploy.bat` script does not include all relevant components needed for the 
 	- Synchronize MScene Objects
 		- Load all MSceneObjects in the scene into the Knowledge Repository defined with the Knowledge Repo URI
 
-![AjanAgent DetailsPanel](uploads\UE4-Integration\AjanAgentDetailsPanel.png)
+![AjanAgent DetailsPanel](uploads/UE4-Integration/AjanAgentDetailsPanel.png)
 
 ### Avatar Behavior
 - Helper class, that allows the executed instructions for MMIAvatars in the scene without a connection to Ajan
@@ -123,7 +123,7 @@ The `deploy.bat` script does not include all relevant components needed for the 
 - Unrequired and outdated, has not to be utilized any more
 
 ## The Unreal Plugin for MOSIM Architecture
-![MOSIM Architecture](uploads\UE4-Integration\MOSIMArchitecture.png)
+![MOSIM Architecture](uploads/UE4-Integration/MOSIMArchitecture.png)
 
 ### SimulationController
 The SimulationController orchestrates the complete simulation. In the following, the most important functionality of the SimulationController is explained in a chronological order. 
